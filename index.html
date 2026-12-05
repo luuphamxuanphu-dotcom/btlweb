@@ -1,51 +1,26 @@
-<!DOCTYPE html>
-<html lang="vi" data-theme="adults">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f4ee">
-  <title>LinguaFlow — Học tiếng Anh theo nhịp riêng</title>
-  <meta name="description" content="LinguaFlow cá nhân hóa lộ trình nghe – nói – đọc – viết theo độ tuổi, trình độ và sở thích, với gia sư hội thoại AI và hệ thống nhiệm vụ nhẹ nhàng.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b8a6e'/%3E%3Cpath d='M7 19c3 0 4-8 7-8s3 11 6 11 3-4 5-4' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/screens.css">
-  <link rel="stylesheet" href="assets/css/app-screens.css">
-  <link rel="stylesheet" href="assets/css/practice.css">
-  <link rel="stylesheet" href="assets/css/tools.css">
-</head>
-<body>
-  <a class="skip-link" href="#view">Bỏ qua điều hướng</a>
-  <div id="app"></div>
-  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
-  <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
-  <noscript><div style="padding:40px;text-align:center;font-family:sans-serif">LinguaFlow cần JavaScript để hoạt động.</div></noscript>
-
-  <script src="assets/js/icons.js"></script>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/core.js"></script>
-  <script src="assets/js/views/home.js"></script>
-  <script src="assets/js/views/onboarding.js"></script>
-  <script src="assets/js/views/placement.js"></script>
-  <script src="assets/js/views/dashboard.js"></script>
-  <script src="assets/js/views/path.js"></script>
-  <script src="assets/js/views/listening.js"></script>
-  <script src="assets/js/views/speaking.js"></script>
-  <script src="assets/js/views/reading.js"></script>
-  <script src="assets/js/views/writing.js"></script>
-  <script src="assets/js/views/conversation.js"></script>
-  <script src="assets/js/views/pronunciation.js"></script>
-  <script src="assets/js/views/flashcards.js"></script>
-  <script src="assets/js/views/exams.js"></script>
-  <script src="assets/js/views/grammar.js"></script>
-  <script src="assets/js/views/dictionary.js"></script>
-  <script src="assets/js/views/focus.js"></script>
-  <script src="assets/js/views/planner.js"></script>
-  <script src="assets/js/views/rewards.js"></script>
-  <script src="assets/js/views/pricing.js"></script>
-  <script src="assets/js/views/profile.js"></script>
-</body>
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="LinguaFlow — Không gian học tiếng Anh dành cho sinh viên và giảng viên. Nguyên mẫu CSE122."
+    />
+    <title>Học tiếng Anh theo cách của bạn · LinguaFlow</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/public-home.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body data-page="index" data-role="guest">
+    <a class="skip" href="#main">Đến nội dung chính</a>
+    <div id="app">
+      <main class="loading" aria-busy="true">Đang mở không gian học tập…</main>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="modal" aria-label="Biểu mẫu">
+      <div id="modal-body"></div>
+    </dialog>
+    <noscript>Bạn cần bật JavaScript để sử dụng LinguaFlow.</noscript>
+  </body>
 </html>
