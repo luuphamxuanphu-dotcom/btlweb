@@ -1,0 +1,1969 @@
+{
+  "$description": "LinguaFlow design tokens — Tokens Studio / W3C DTCG. Bộ 'global' + một trong bốn bộ theme (adults, kids, teens, pro). Giá trị 1:1 với assets/css/tokens.css.",
+  "$metadata": {
+    "tokenSetOrder": [
+      "global",
+      "adults",
+      "kids",
+      "teens",
+      "pro",
+      "adultsDark",
+      "kidsDark",
+      "teensLight",
+      "proDark"
+    ]
+  },
+  "global": {
+    "$description": "Nền tảng dùng chung: typography, spacing, layout, breakpoint, motion.",
+    "font": {
+      "family": {
+        "ui": {
+          "$value": "Be Vietnam Pro, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif",
+          "$type": "fontFamily"
+        },
+        "display": {
+          "$value": "Lora, Georgia, Times New Roman, serif",
+          "$type": "fontFamily"
+        },
+        "round": {
+          "$value": "Baloo 2, Be Vietnam Pro, ui-rounded, sans-serif",
+          "$type": "fontFamily"
+        }
+      }
+    },
+    "fontSize": {
+      "body": {
+        "$value": "15.5px",
+        "$type": "dimension"
+      },
+      "lede": {
+        "$value": "17.5px",
+        "$type": "dimension"
+      },
+      "pageTitle": {
+        "$value": "21px",
+        "$type": "dimension"
+      },
+      "sectionTitle": {
+        "$value": "19px",
+        "$type": "dimension"
+      },
+      "eyebrow": {
+        "$value": "12.5px",
+        "$type": "dimension"
+      },
+      "small": {
+        "$value": "13.5px",
+        "$type": "dimension"
+      },
+      "tiny": {
+        "$value": "11.5px",
+        "$type": "dimension"
+      },
+      "micro": {
+        "$value": "10px",
+        "$type": "dimension"
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "$value": 400,
+        "$type": "number"
+      },
+      "medium": {
+        "$value": 500,
+        "$type": "number"
+      },
+      "semibold": {
+        "$value": 600,
+        "$type": "number"
+      },
+      "semiboldPlus": {
+        "$value": 650,
+        "$type": "number"
+      },
+      "bold": {
+        "$value": 700,
+        "$type": "number"
+      },
+      "extrabold": {
+        "$value": 800,
+        "$type": "number"
+      }
+    },
+    "lineHeight": {
+      "heading": {
+        "$value": 1.15,
+        "$type": "number"
+      },
+      "body": {
+        "$value": 1.55,
+        "$type": "number"
+      },
+      "reading": {
+        "$value": 1.65,
+        "$type": "number"
+      }
+    },
+    "letterSpacing": {
+      "display": {
+        "$value": "-0.035em",
+        "$type": "dimension"
+      },
+      "tight": {
+        "$value": "-0.02em",
+        "$type": "dimension"
+      },
+      "eyebrow": {
+        "$value": "0.14em",
+        "$type": "dimension"
+      },
+      "upper": {
+        "$value": "0.1em",
+        "$type": "dimension"
+      }
+    },
+    "space": {
+      "0": {
+        "$value": "0px",
+        "$type": "dimension"
+      },
+      "1": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "6px",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "10px",
+        "$type": "dimension"
+      },
+      "5": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "6": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "7": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "8": {
+        "$value": "20px",
+        "$type": "dimension"
+      },
+      "9": {
+        "$value": "22px",
+        "$type": "dimension"
+      },
+      "10": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "11": {
+        "$value": "28px",
+        "$type": "dimension"
+      },
+      "12": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "14": {
+        "$value": "40px",
+        "$type": "dimension"
+      },
+      "16": {
+        "$value": "56px",
+        "$type": "dimension"
+      },
+      "20": {
+        "$value": "80px",
+        "$type": "dimension"
+      }
+    },
+    "size": {
+      "iconSm": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "iconMd": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "iconLg": {
+        "$value": "21px",
+        "$type": "dimension"
+      },
+      "iconXl": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "control": {
+        "$value": "46px",
+        "$type": "dimension"
+      },
+      "controlLg": {
+        "$value": "55px",
+        "$type": "dimension"
+      },
+      "controlSm": {
+        "$value": "37px",
+        "$type": "dimension"
+      }
+    },
+    "borderWidth": {
+      "hairline": {
+        "$value": "1px",
+        "$type": "dimension"
+      },
+      "strong": {
+        "$value": "1.5px",
+        "$type": "dimension"
+      },
+      "focus": {
+        "$value": "3px",
+        "$type": "dimension"
+      }
+    },
+    "layout": {
+      "contentMax": {
+        "$value": "1300px",
+        "$type": "dimension"
+      },
+      "sidebar": {
+        "$value": "268px",
+        "$type": "dimension"
+      },
+      "sidebarCompact": {
+        "$value": "236px",
+        "$type": "dimension"
+      },
+      "topbar": {
+        "$value": "72px",
+        "$type": "dimension"
+      },
+      "topbarMobile": {
+        "$value": "62px",
+        "$type": "dimension"
+      },
+      "cardPad": {
+        "$value": "22px",
+        "$type": "dimension"
+      },
+      "cardPadLg": {
+        "$value": "28px",
+        "$type": "dimension"
+      },
+      "cardPadMobile": {
+        "$value": "17px",
+        "$type": "dimension"
+      }
+    },
+    "breakpoint": {
+      "xs": {
+        "$value": "380px",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "420px",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "640px",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "760px",
+        "$type": "dimension"
+      },
+      "nav": {
+        "$value": "920px",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "1024px",
+        "$type": "dimension"
+      },
+      "w1120": {
+        "$value": "1120px",
+        "$type": "dimension"
+      },
+      "w1180": {
+        "$value": "1180px",
+        "$type": "dimension"
+      }
+    },
+    "motion": {
+      "duration": {
+        "instant": {
+          "$value": "0.18s",
+          "$type": "duration"
+        },
+        "base": {
+          "$value": "0.32s",
+          "$type": "duration"
+        },
+        "view": {
+          "$value": "0.45s",
+          "$type": "duration"
+        },
+        "slow": {
+          "$value": "0.6s",
+          "$type": "duration"
+        }
+      },
+      "easing": {
+        "standard": {
+          "$value": [
+            0.22,
+            1,
+            0.36,
+            1
+          ],
+          "$type": "cubicBezier"
+        },
+        "out": {
+          "$value": [
+            0.16,
+            1,
+            0.3,
+            1
+          ],
+          "$type": "cubicBezier"
+        }
+      }
+    }
+  },
+  "adults": {
+    "$description": "Người lớn (mặc định) — tĩnh tại, editorial, xanh ngọc trên nền kem.",
+    "color": {
+      "bg": {
+        "$value": "#f7f4ee",
+        "$type": "color"
+      },
+      "bgElev": {
+        "$value": "#fffdf9",
+        "$type": "color"
+      },
+      "bgSoft": {
+        "$value": "#efe9dd",
+        "$type": "color"
+      },
+      "bgSink": {
+        "$value": "#f1ece2",
+        "$type": "color"
+      },
+      "ink": {
+        "$value": "#17251f",
+        "$type": "color"
+      },
+      "ink2": {
+        "$value": "#35463d",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "#5f6f65",
+        "$type": "color"
+      },
+      "faint": {
+        "$value": "#8d9a91",
+        "$type": "color"
+      },
+      "line": {
+        "$value": "#e5ddcf",
+        "$type": "color"
+      },
+      "lineStrong": {
+        "$value": "#d6cbb8",
+        "$type": "color"
+      },
+      "card": {
+        "$value": "#fffdf9",
+        "$type": "color"
+      },
+      "primary": {
+        "$value": "#0b8a6e",
+        "$type": "color"
+      },
+      "primary2": {
+        "$value": "#3fbe9c",
+        "$type": "color"
+      },
+      "primaryDeep": {
+        "$value": "#076a54",
+        "$type": "color"
+      },
+      "primarySoft": {
+        "$value": "#ddf3ec",
+        "$type": "color"
+      },
+      "primaryInk": {
+        "$value": "#076a54",
+        "$type": "color"
+      },
+      "onPrimary": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "#e8674a",
+        "$type": "color"
+      },
+      "accentSoft": {
+        "$value": "#fde6df",
+        "$type": "color"
+      },
+      "accentInk": {
+        "$value": "#a83c24",
+        "$type": "color"
+      },
+      "sun": {
+        "$value": "#e9b53d",
+        "$type": "color"
+      },
+      "sunSoft": {
+        "$value": "#fbf0d4",
+        "$type": "color"
+      },
+      "sunInk": {
+        "$value": "#7d5a0e",
+        "$type": "color"
+      },
+      "violet": {
+        "$value": "#6d63d8",
+        "$type": "color"
+      },
+      "violetSoft": {
+        "$value": "#eae7fb",
+        "$type": "color"
+      },
+      "violetInk": {
+        "$value": "#5a50c8",
+        "$type": "color"
+      },
+      "focusRing": {
+        "$value": "rgba(11, 138, 110, 0.5)",
+        "$type": "color"
+      },
+      "overlay": {
+        "$value": "rgba(20, 32, 27, 0.42)",
+        "$type": "color"
+      },
+      "navActive": {
+        "$value": "#ddf3ec",
+        "$type": "color"
+      },
+      "gradientPrimary": {
+        "$value": "linear-gradient(135deg, #0b8a6e 0%, #3fbe9c 100%)",
+        "$type": "other"
+      },
+      "gradientWarm": {
+        "$value": "linear-gradient(135deg, #e8674a 0%, #e9b53d 100%)",
+        "$type": "other"
+      },
+      "gradientInk": {
+        "$value": "linear-gradient(150deg, #14322a 0%, #1d4a3e 100%)",
+        "$type": "other"
+      },
+      "gradientSky": {
+        "$value": "linear-gradient(135deg, #e8f4ef 0%, #fbf0d4 100%)",
+        "$type": "other"
+      },
+      "ok": {
+        "$value": "#1f9d68",
+        "$type": "color"
+      },
+      "okSoft": {
+        "$value": "#e3f5ec",
+        "$type": "color"
+      },
+      "okInk": {
+        "$value": "#146c47",
+        "$type": "color"
+      },
+      "live": {
+        "$value": "#e2493a",
+        "$type": "color"
+      },
+      "liveSoft": {
+        "$value": "#fde9e6",
+        "$type": "color"
+      },
+      "liveInk": {
+        "$value": "#b12f22",
+        "$type": "color"
+      },
+      "box1": {
+        "$value": "#e9b53d",
+        "$type": "color"
+      },
+      "box1Soft": {
+        "$value": "#fbf0d4",
+        "$type": "color"
+      },
+      "box1Ink": {
+        "$value": "#7d5a0e",
+        "$type": "color"
+      },
+      "box2": {
+        "$value": "#3fbe9c",
+        "$type": "color"
+      },
+      "box2Soft": {
+        "$value": "#ddf3ec",
+        "$type": "color"
+      },
+      "box2Ink": {
+        "$value": "#076a54",
+        "$type": "color"
+      },
+      "box3": {
+        "$value": "#7bc043",
+        "$type": "color"
+      },
+      "box3Soft": {
+        "$value": "#ecf7dd",
+        "$type": "color"
+      },
+      "box3Ink": {
+        "$value": "#3f7a15",
+        "$type": "color"
+      },
+      "box4": {
+        "$value": "#8b7cff",
+        "$type": "color"
+      },
+      "box4Soft": {
+        "$value": "#eae7fb",
+        "$type": "color"
+      },
+      "box4Ink": {
+        "$value": "#5a50c8",
+        "$type": "color"
+      }
+    },
+    "radius": {
+      "xl": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "9px",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "xs": {
+        "$value": "0 1px 2px rgba(23, 37, 31, 0.05)",
+        "$type": "other"
+      },
+      "sm": {
+        "$value": "0 2px 4px rgba(23, 37, 31, 0.04), 0 10px 24px -18px rgba(23, 37, 31, 0.3)",
+        "$type": "other"
+      },
+      "md": {
+        "$value": "0 4px 10px rgba(23, 37, 31, 0.04), 0 24px 48px -30px rgba(23, 37, 31, 0.38)",
+        "$type": "other"
+      },
+      "lg": {
+        "$value": "0 8px 20px rgba(23, 37, 31, 0.06), 0 40px 80px -40px rgba(23, 37, 31, 0.45)",
+        "$type": "other"
+      },
+      "glow": {
+        "$value": "0 18px 50px -24px rgba(11, 138, 110, 0.5)",
+        "$type": "other"
+      }
+    },
+    "background": {
+      "pattern": {
+        "$value": "radial-gradient(900px 520px at 6% -8%, rgba(11, 138, 110, 0.07), transparent 60%), radial-gradient(760px 500px at 100% 0%, rgba(232, 103, 74, 0.06), transparent 55%)",
+        "$type": "other"
+      },
+      "patternSize": {
+        "$value": "auto",
+        "$type": "other"
+      }
+    }
+  },
+  "kids": {
+    "$description": "Nhi đồng 6–10 — tròn, sáng, chữ Baloo 2, nút lớn.",
+    "color": {
+      "bg": {
+        "$value": "#fff7ec",
+        "$type": "color"
+      },
+      "bgElev": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "bgSoft": {
+        "$value": "#ffefd9",
+        "$type": "color"
+      },
+      "bgSink": {
+        "$value": "#fff3e2",
+        "$type": "color"
+      },
+      "ink": {
+        "$value": "#2a1b45",
+        "$type": "color"
+      },
+      "ink2": {
+        "$value": "#453361",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "#7a6a8f",
+        "$type": "color"
+      },
+      "faint": {
+        "$value": "#a294b5",
+        "$type": "color"
+      },
+      "line": {
+        "$value": "#f2e2cd",
+        "$type": "color"
+      },
+      "lineStrong": {
+        "$value": "#e7d2b6",
+        "$type": "color"
+      },
+      "card": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "primary": {
+        "$value": "#6d5bf6",
+        "$type": "color"
+      },
+      "primary2": {
+        "$value": "#37b6ff",
+        "$type": "color"
+      },
+      "primaryDeep": {
+        "$value": "#4f3fd6",
+        "$type": "color"
+      },
+      "primarySoft": {
+        "$value": "#ece8ff",
+        "$type": "color"
+      },
+      "primaryInk": {
+        "$value": "#4f3fd6",
+        "$type": "color"
+      },
+      "onPrimary": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "#ff6f61",
+        "$type": "color"
+      },
+      "accentSoft": {
+        "$value": "#ffe7e2",
+        "$type": "color"
+      },
+      "accentInk": {
+        "$value": "#a83c24",
+        "$type": "color"
+      },
+      "sun": {
+        "$value": "#ffb020",
+        "$type": "color"
+      },
+      "sunSoft": {
+        "$value": "#fff0cd",
+        "$type": "color"
+      },
+      "sunInk": {
+        "$value": "#7d5a0e",
+        "$type": "color"
+      },
+      "violet": {
+        "$value": "#a45cf0",
+        "$type": "color"
+      },
+      "violetSoft": {
+        "$value": "#f6e8ff",
+        "$type": "color"
+      },
+      "violetInk": {
+        "$value": "#7e36c9",
+        "$type": "color"
+      },
+      "focusRing": {
+        "$value": "rgba(109, 91, 246, 0.45)",
+        "$type": "color"
+      },
+      "overlay": {
+        "$value": "rgba(20, 32, 27, 0.42)",
+        "$type": "color"
+      },
+      "navActive": {
+        "$value": "#ece8ff",
+        "$type": "color"
+      },
+      "gradientPrimary": {
+        "$value": "linear-gradient(135deg, #6d5bf6 0%, #37b6ff 100%)",
+        "$type": "other"
+      },
+      "gradientWarm": {
+        "$value": "linear-gradient(135deg, #ff8a5b 0%, #ffc53d 100%)",
+        "$type": "other"
+      },
+      "gradientInk": {
+        "$value": "linear-gradient(150deg, #3b2a66 0%, #5b3fa8 100%)",
+        "$type": "other"
+      },
+      "gradientSky": {
+        "$value": "linear-gradient(135deg, #eee9ff 0%, #e3f7ff 100%)",
+        "$type": "other"
+      },
+      "ok": {
+        "$value": "#1f9d68",
+        "$type": "color"
+      },
+      "okSoft": {
+        "$value": "#e3f5ec",
+        "$type": "color"
+      },
+      "okInk": {
+        "$value": "#146c47",
+        "$type": "color"
+      },
+      "live": {
+        "$value": "#e2493a",
+        "$type": "color"
+      },
+      "liveSoft": {
+        "$value": "#fde9e6",
+        "$type": "color"
+      },
+      "liveInk": {
+        "$value": "#b12f22",
+        "$type": "color"
+      },
+      "box1": {
+        "$value": "#e9b53d",
+        "$type": "color"
+      },
+      "box1Soft": {
+        "$value": "#fbf0d4",
+        "$type": "color"
+      },
+      "box1Ink": {
+        "$value": "#7d5a0e",
+        "$type": "color"
+      },
+      "box2": {
+        "$value": "#3fbe9c",
+        "$type": "color"
+      },
+      "box2Soft": {
+        "$value": "#ddf3ec",
+        "$type": "color"
+      },
+      "box2Ink": {
+        "$value": "#076a54",
+        "$type": "color"
+      },
+      "box3": {
+        "$value": "#7bc043",
+        "$type": "color"
+      },
+      "box3Soft": {
+        "$value": "#ecf7dd",
+        "$type": "color"
+      },
+      "box3Ink": {
+        "$value": "#3f7a15",
+        "$type": "color"
+      },
+      "box4": {
+        "$value": "#8b7cff",
+        "$type": "color"
+      },
+      "box4Soft": {
+        "$value": "#eae7fb",
+        "$type": "color"
+      },
+      "box4Ink": {
+        "$value": "#5a50c8",
+        "$type": "color"
+      }
+    },
+    "radius": {
+      "xl": {
+        "$value": "40px",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "30px",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "12px",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "sm": {
+        "$value": "0 3px 0 rgba(42, 27, 69, 0.05), 0 12px 26px -18px rgba(80, 63, 214, 0.35)",
+        "$type": "other"
+      },
+      "md": {
+        "$value": "0 4px 0 rgba(42, 27, 69, 0.05), 0 26px 46px -30px rgba(80, 63, 214, 0.4)",
+        "$type": "other"
+      },
+      "lg": {
+        "$value": "0 30px 70px -34px rgba(80, 63, 214, 0.45)",
+        "$type": "other"
+      },
+      "glow": {
+        "$value": "0 20px 50px -24px rgba(109, 91, 246, 0.55)",
+        "$type": "other"
+      }
+    },
+    "background": {
+      "pattern": {
+        "$value": "radial-gradient(700px 420px at 92% -6%, rgba(255, 176, 32, 0.16), transparent 60%), radial-gradient(640px 420px at 0% 4%, rgba(109, 91, 246, 0.1), transparent 55%), radial-gradient(rgba(109, 91, 246, 0.12) 1.4px, transparent 1.4px)",
+        "$type": "other"
+      },
+      "patternSize": {
+        "$value": "auto, auto, 26px 26px",
+        "$type": "other"
+      }
+    }
+  },
+  "teens": {
+    "$description": "Thiếu niên 11–17 — nền tối, gradient tím–mint, năng lượng cao.",
+    "color": {
+      "bg": {
+        "$value": "#090e1c",
+        "$type": "color"
+      },
+      "bgElev": {
+        "$value": "#121a2f",
+        "$type": "color"
+      },
+      "bgSoft": {
+        "$value": "#1a2440",
+        "$type": "color"
+      },
+      "bgSink": {
+        "$value": "#0e1628",
+        "$type": "color"
+      },
+      "ink": {
+        "$value": "#eef2ff",
+        "$type": "color"
+      },
+      "ink2": {
+        "$value": "#c6cff0",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "#93a0c2",
+        "$type": "color"
+      },
+      "faint": {
+        "$value": "#6c7898",
+        "$type": "color"
+      },
+      "line": {
+        "$value": "rgba(163, 177, 235, 0.13)",
+        "$type": "color"
+      },
+      "lineStrong": {
+        "$value": "rgba(163, 177, 235, 0.24)",
+        "$type": "color"
+      },
+      "card": {
+        "$value": "#121a2f",
+        "$type": "color"
+      },
+      "primary": {
+        "$value": "#8b7cff",
+        "$type": "color"
+      },
+      "primary2": {
+        "$value": "#56e0c4",
+        "$type": "color"
+      },
+      "primaryDeep": {
+        "$value": "#6b5cf0",
+        "$type": "color"
+      },
+      "primarySoft": {
+        "$value": "rgba(139, 124, 255, 0.16)",
+        "$type": "color"
+      },
+      "primaryInk": {
+        "$value": "#b9aeff",
+        "$type": "color"
+      },
+      "onPrimary": {
+        "$value": "#0b1020",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "#ff8a6b",
+        "$type": "color"
+      },
+      "accentSoft": {
+        "$value": "rgba(255, 138, 107, 0.16)",
+        "$type": "color"
+      },
+      "accentInk": {
+        "$value": "#ff8a6b",
+        "$type": "color"
+      },
+      "sun": {
+        "$value": "#ffd166",
+        "$type": "color"
+      },
+      "sunSoft": {
+        "$value": "rgba(255, 209, 102, 0.15)",
+        "$type": "color"
+      },
+      "sunInk": {
+        "$value": "#ffd166",
+        "$type": "color"
+      },
+      "violet": {
+        "$value": "#c4b5ff",
+        "$type": "color"
+      },
+      "violetSoft": {
+        "$value": "rgba(196, 181, 255, 0.15)",
+        "$type": "color"
+      },
+      "violetInk": {
+        "$value": "#c4b5ff",
+        "$type": "color"
+      },
+      "focusRing": {
+        "$value": "rgba(139, 124, 255, 0.6)",
+        "$type": "color"
+      },
+      "overlay": {
+        "$value": "rgba(4, 7, 15, 0.65)",
+        "$type": "color"
+      },
+      "navActive": {
+        "$value": "rgba(139, 124, 255, 0.18)",
+        "$type": "color"
+      },
+      "gradientPrimary": {
+        "$value": "linear-gradient(135deg, #8b7cff 0%, #56e0c4 100%)",
+        "$type": "other"
+      },
+      "gradientWarm": {
+        "$value": "linear-gradient(135deg, #ff8a6b 0%, #ffd166 100%)",
+        "$type": "other"
+      },
+      "gradientInk": {
+        "$value": "linear-gradient(150deg, #1b2544 0%, #2a1e55 100%)",
+        "$type": "other"
+      },
+      "gradientSky": {
+        "$value": "linear-gradient(135deg, rgba(139, 124, 255, 0.2), rgba(86, 224, 196, 0.12))",
+        "$type": "other"
+      },
+      "ok": {
+        "$value": "#1f9d68",
+        "$type": "color"
+      },
+      "okSoft": {
+        "$value": "#e3f5ec",
+        "$type": "color"
+      },
+      "okInk": {
+        "$value": "#146c47",
+        "$type": "color"
+      },
+      "live": {
+        "$value": "#e2493a",
+        "$type": "color"
+      },
+      "liveSoft": {
+        "$value": "#fde9e6",
+        "$type": "color"
+      },
+      "liveInk": {
+        "$value": "#b12f22",
+        "$type": "color"
+      },
+      "box1": {
+        "$value": "#e9b53d",
+        "$type": "color"
+      },
+      "box1Soft": {
+        "$value": "#fbf0d4",
+        "$type": "color"
+      },
+      "box1Ink": {
+        "$value": "#7d5a0e",
+        "$type": "color"
+      },
+      "box2": {
+        "$value": "#3fbe9c",
+        "$type": "color"
+      },
+      "box2Soft": {
+        "$value": "#ddf3ec",
+        "$type": "color"
+      },
+      "box2Ink": {
+        "$value": "#076a54",
+        "$type": "color"
+      },
+      "box3": {
+        "$value": "#7bc043",
+        "$type": "color"
+      },
+      "box3Soft": {
+        "$value": "#ecf7dd",
+        "$type": "color"
+      },
+      "box3Ink": {
+        "$value": "#3f7a15",
+        "$type": "color"
+      },
+      "box4": {
+        "$value": "#8b7cff",
+        "$type": "color"
+      },
+      "box4Soft": {
+        "$value": "#eae7fb",
+        "$type": "color"
+      },
+      "box4Ink": {
+        "$value": "#5a50c8",
+        "$type": "color"
+      }
+    },
+    "radius": {
+      "xl": {
+        "$value": "30px",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "10px",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "xs": {
+        "$value": "0 1px 2px rgba(0, 0, 0, 0.4)",
+        "$type": "other"
+      },
+      "sm": {
+        "$value": "0 2px 6px rgba(0, 0, 0, 0.35), 0 14px 26px -20px rgba(0, 0, 0, 0.7)",
+        "$type": "other"
+      },
+      "md": {
+        "$value": "0 4px 12px rgba(0, 0, 0, 0.35), 0 28px 50px -30px rgba(0, 0, 0, 0.8)",
+        "$type": "other"
+      },
+      "lg": {
+        "$value": "0 8px 24px rgba(0, 0, 0, 0.4), 0 50px 90px -40px #000000",
+        "$type": "other"
+      },
+      "glow": {
+        "$value": "0 18px 55px -22px rgba(139, 124, 255, 0.7)",
+        "$type": "other"
+      }
+    },
+    "background": {
+      "pattern": {
+        "$value": "radial-gradient(820px 520px at 88% -10%, rgba(139, 124, 255, 0.22), transparent 60%), radial-gradient(700px 480px at -8% 18%, rgba(86, 224, 196, 0.12), transparent 55%), linear-gradient(rgba(163, 177, 235, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(163, 177, 235, 0.045) 1px, transparent 1px)",
+        "$type": "other"
+      },
+      "patternSize": {
+        "$value": "auto, auto, 56px 56px, 56px 56px",
+        "$type": "other"
+      }
+    }
+  },
+  "pro": {
+    "$description": "Chuyên nghiệp — navy, mật độ cao, bo góc nhỏ, ít nhiễu.",
+    "color": {
+      "bg": {
+        "$value": "#f2f5f8",
+        "$type": "color"
+      },
+      "bgElev": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "bgSoft": {
+        "$value": "#e8eef4",
+        "$type": "color"
+      },
+      "bgSink": {
+        "$value": "#eef2f7",
+        "$type": "color"
+      },
+      "ink": {
+        "$value": "#0f1e2e",
+        "$type": "color"
+      },
+      "ink2": {
+        "$value": "#33455a",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "#5d6e81",
+        "$type": "color"
+      },
+      "faint": {
+        "$value": "#8798a9",
+        "$type": "color"
+      },
+      "line": {
+        "$value": "#dde5ee",
+        "$type": "color"
+      },
+      "lineStrong": {
+        "$value": "#c9d6e3",
+        "$type": "color"
+      },
+      "card": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "primary": {
+        "$value": "#1d4e89",
+        "$type": "color"
+      },
+      "primary2": {
+        "$value": "#3d7dbd",
+        "$type": "color"
+      },
+      "primaryDeep": {
+        "$value": "#143a67",
+        "$type": "color"
+      },
+      "primarySoft": {
+        "$value": "#e3ecf7",
+        "$type": "color"
+      },
+      "primaryInk": {
+        "$value": "#143a67",
+        "$type": "color"
+      },
+      "onPrimary": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "#d68a2c",
+        "$type": "color"
+      },
+      "accentSoft": {
+        "$value": "#fbf0de",
+        "$type": "color"
+      },
+      "accentInk": {
+        "$value": "#8a4f12",
+        "$type": "color"
+      },
+      "sun": {
+        "$value": "#c99a2e",
+        "$type": "color"
+      },
+      "sunSoft": {
+        "$value": "#f9f0d9",
+        "$type": "color"
+      },
+      "sunInk": {
+        "$value": "#7d5a0e",
+        "$type": "color"
+      },
+      "violet": {
+        "$value": "#5b6fb8",
+        "$type": "color"
+      },
+      "violetSoft": {
+        "$value": "#e9ecf8",
+        "$type": "color"
+      },
+      "violetInk": {
+        "$value": "#46589a",
+        "$type": "color"
+      },
+      "focusRing": {
+        "$value": "rgba(29, 78, 137, 0.45)",
+        "$type": "color"
+      },
+      "overlay": {
+        "$value": "rgba(20, 32, 27, 0.42)",
+        "$type": "color"
+      },
+      "navActive": {
+        "$value": "#e3ecf7",
+        "$type": "color"
+      },
+      "gradientPrimary": {
+        "$value": "linear-gradient(135deg, #1d4e89 0%, #3d7dbd 100%)",
+        "$type": "other"
+      },
+      "gradientWarm": {
+        "$value": "linear-gradient(135deg, #d68a2c 0%, #e6b45a 100%)",
+        "$type": "other"
+      },
+      "gradientInk": {
+        "$value": "linear-gradient(150deg, #0f2742 0%, #1d4e89 100%)",
+        "$type": "other"
+      },
+      "gradientSky": {
+        "$value": "linear-gradient(135deg, #eaf1f9 0%, #f7f2e7 100%)",
+        "$type": "other"
+      },
+      "ok": {
+        "$value": "#1f9d68",
+        "$type": "color"
+      },
+      "okSoft": {
+        "$value": "#e3f5ec",
+        "$type": "color"
+      },
+      "okInk": {
+        "$value": "#146c47",
+        "$type": "color"
+      },
+      "live": {
+        "$value": "#e2493a",
+        "$type": "color"
+      },
+      "liveSoft": {
+        "$value": "#fde9e6",
+        "$type": "color"
+      },
+      "liveInk": {
+        "$value": "#b12f22",
+        "$type": "color"
+      },
+      "box1": {
+        "$value": "#e9b53d",
+        "$type": "color"
+      },
+      "box1Soft": {
+        "$value": "#fbf0d4",
+        "$type": "color"
+      },
+      "box1Ink": {
+        "$value": "#7d5a0e",
+        "$type": "color"
+      },
+      "box2": {
+        "$value": "#3fbe9c",
+        "$type": "color"
+      },
+      "box2Soft": {
+        "$value": "#ddf3ec",
+        "$type": "color"
+      },
+      "box2Ink": {
+        "$value": "#076a54",
+        "$type": "color"
+      },
+      "box3": {
+        "$value": "#7bc043",
+        "$type": "color"
+      },
+      "box3Soft": {
+        "$value": "#ecf7dd",
+        "$type": "color"
+      },
+      "box3Ink": {
+        "$value": "#3f7a15",
+        "$type": "color"
+      },
+      "box4": {
+        "$value": "#8b7cff",
+        "$type": "color"
+      },
+      "box4Soft": {
+        "$value": "#eae7fb",
+        "$type": "color"
+      },
+      "box4Ink": {
+        "$value": "#5a50c8",
+        "$type": "color"
+      }
+    },
+    "radius": {
+      "xl": {
+        "$value": "20px",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "9px",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "7px",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "sm": {
+        "$value": "0 1px 2px rgba(15, 30, 46, 0.05), 0 8px 20px -16px rgba(15, 30, 46, 0.3)",
+        "$type": "other"
+      },
+      "md": {
+        "$value": "0 2px 6px rgba(15, 30, 46, 0.04), 0 22px 44px -30px rgba(15, 30, 46, 0.35)",
+        "$type": "other"
+      },
+      "lg": {
+        "$value": "0 30px 70px -40px rgba(15, 30, 46, 0.4)",
+        "$type": "other"
+      },
+      "glow": {
+        "$value": "0 18px 45px -26px rgba(29, 78, 137, 0.5)",
+        "$type": "other"
+      }
+    },
+    "background": {
+      "pattern": {
+        "$value": "radial-gradient(800px 460px at 96% -8%, rgba(29, 78, 137, 0.07), transparent 60%), linear-gradient(rgba(29, 78, 137, 0.035) 1px, transparent 1px)",
+        "$type": "other"
+      },
+      "patternSize": {
+        "$value": "auto, 100% 64px",
+        "$type": "other"
+      }
+    }
+  },
+  "adultsDark": {
+    "$description": "Bề mặt tối cho theme Adults — bật bằng profile.theme = dark.",
+    "color": {
+      "bg": {
+        "$value": "#0f1512",
+        "$type": "color"
+      },
+      "bgElev": {
+        "$value": "#161d19",
+        "$type": "color"
+      },
+      "bgSoft": {
+        "$value": "#1c2521",
+        "$type": "color"
+      },
+      "bgSink": {
+        "$value": "#121915",
+        "$type": "color"
+      },
+      "ink": {
+        "$value": "#edf3ef",
+        "$type": "color"
+      },
+      "ink2": {
+        "$value": "#c2cfc7",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "#93a39a",
+        "$type": "color"
+      },
+      "faint": {
+        "$value": "#6d7d74",
+        "$type": "color"
+      },
+      "line": {
+        "$value": "rgba(205, 224, 213, 0.12)",
+        "$type": "color"
+      },
+      "lineStrong": {
+        "$value": "rgba(205, 224, 213, 0.22)",
+        "$type": "color"
+      },
+      "card": {
+        "$value": "#161d19",
+        "$type": "color"
+      },
+      "primarySoft": {
+        "$value": "rgba(63, 190, 156, 0.16)",
+        "$type": "color"
+      },
+      "primaryInk": {
+        "$value": "#6fdcc0",
+        "$type": "color"
+      },
+      "accentSoft": {
+        "$value": "rgba(232, 103, 74, 0.16)",
+        "$type": "color"
+      },
+      "accentInk": {
+        "$value": "#ff9a83",
+        "$type": "color"
+      },
+      "sunSoft": {
+        "$value": "rgba(233, 181, 61, 0.16)",
+        "$type": "color"
+      },
+      "sunInk": {
+        "$value": "#f0c96a",
+        "$type": "color"
+      },
+      "violetSoft": {
+        "$value": "rgba(139, 124, 255, 0.16)",
+        "$type": "color"
+      },
+      "violetInk": {
+        "$value": "#b4a9ff",
+        "$type": "color"
+      },
+      "navActive": {
+        "$value": "rgba(63, 190, 156, 0.14)",
+        "$type": "color"
+      },
+      "overlay": {
+        "$value": "rgba(3, 6, 4, 0.66)",
+        "$type": "color"
+      },
+      "okSoft": {
+        "$value": "rgba(35, 170, 110, 0.18)",
+        "$type": "color"
+      },
+      "okInk": {
+        "$value": "#5fdcab",
+        "$type": "color"
+      },
+      "liveSoft": {
+        "$value": "rgba(235, 90, 70, 0.18)",
+        "$type": "color"
+      },
+      "liveInk": {
+        "$value": "#ff9b8c",
+        "$type": "color"
+      },
+      "box1Soft": {
+        "$value": "rgba(233, 181, 61, 0.16)",
+        "$type": "color"
+      },
+      "box1Ink": {
+        "$value": "#f0c96a",
+        "$type": "color"
+      },
+      "box2Soft": {
+        "$value": "rgba(63, 190, 156, 0.16)",
+        "$type": "color"
+      },
+      "box2Ink": {
+        "$value": "#6fdcc0",
+        "$type": "color"
+      },
+      "box3Soft": {
+        "$value": "rgba(123, 192, 67, 0.16)",
+        "$type": "color"
+      },
+      "box3Ink": {
+        "$value": "#a4dd77",
+        "$type": "color"
+      },
+      "box4Soft": {
+        "$value": "rgba(139, 124, 255, 0.16)",
+        "$type": "color"
+      },
+      "box4Ink": {
+        "$value": "#b4a9ff",
+        "$type": "color"
+      }
+    },
+    "shadow": {
+      "xs": {
+        "$value": "0 1px 2px rgba(0, 0, 0, 0.4)",
+        "$type": "other"
+      },
+      "sm": {
+        "$value": "0 2px 6px rgba(0, 0, 0, 0.34), 0 14px 26px -20px rgba(0, 0, 0, 0.7)",
+        "$type": "other"
+      },
+      "md": {
+        "$value": "0 4px 12px rgba(0, 0, 0, 0.34), 0 28px 50px -30px rgba(0, 0, 0, 0.8)",
+        "$type": "other"
+      },
+      "lg": {
+        "$value": "0 8px 24px rgba(0, 0, 0, 0.42), 0 50px 90px -40px #000",
+        "$type": "other"
+      }
+    },
+    "background": {
+      "pattern": {
+        "$value": "radial-gradient(900px 520px at 8% -10%, rgba(63, 190, 156, 0.13), transparent 60%), radial-gradient(760px 500px at 100% 4%, rgba(232, 103, 74, 0.08), transparent 55%)",
+        "$type": "other"
+      },
+      "patternSize": {
+        "$value": "auto",
+        "$type": "other"
+      }
+    }
+  },
+  "kidsDark": {
+    "$description": "Bề mặt tối cho theme Kids — tím đêm, chữ sáng.",
+    "color": {
+      "bg": {
+        "$value": "#171233",
+        "$type": "color"
+      },
+      "bgElev": {
+        "$value": "#201a3f",
+        "$type": "color"
+      },
+      "bgSoft": {
+        "$value": "#2a2350",
+        "$type": "color"
+      },
+      "bgSink": {
+        "$value": "#1b1638",
+        "$type": "color"
+      },
+      "ink": {
+        "$value": "#f2edff",
+        "$type": "color"
+      },
+      "ink2": {
+        "$value": "#cfc5ee",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "#a79cc9",
+        "$type": "color"
+      },
+      "faint": {
+        "$value": "#7f74a3",
+        "$type": "color"
+      },
+      "line": {
+        "$value": "rgba(196, 181, 255, 0.14)",
+        "$type": "color"
+      },
+      "lineStrong": {
+        "$value": "rgba(196, 181, 255, 0.26)",
+        "$type": "color"
+      },
+      "card": {
+        "$value": "#201a3f",
+        "$type": "color"
+      },
+      "primarySoft": {
+        "$value": "rgba(109, 91, 246, 0.22)",
+        "$type": "color"
+      },
+      "primaryInk": {
+        "$value": "#b9aeff",
+        "$type": "color"
+      },
+      "navActive": {
+        "$value": "rgba(109, 91, 246, 0.22)",
+        "$type": "color"
+      },
+      "accentSoft": {
+        "$value": "rgba(255, 111, 97, 0.18)",
+        "$type": "color"
+      },
+      "accentInk": {
+        "$value": "#ff9d92",
+        "$type": "color"
+      },
+      "sunSoft": {
+        "$value": "rgba(255, 176, 32, 0.16)",
+        "$type": "color"
+      },
+      "sunInk": {
+        "$value": "#ffcf70",
+        "$type": "color"
+      },
+      "violetSoft": {
+        "$value": "rgba(164, 92, 240, 0.2)",
+        "$type": "color"
+      },
+      "violetInk": {
+        "$value": "#cf9dff",
+        "$type": "color"
+      },
+      "overlay": {
+        "$value": "rgba(9, 5, 24, 0.7)",
+        "$type": "color"
+      },
+      "okSoft": {
+        "$value": "rgba(35, 170, 110, 0.18)",
+        "$type": "color"
+      },
+      "okInk": {
+        "$value": "#5fdcab",
+        "$type": "color"
+      },
+      "liveSoft": {
+        "$value": "rgba(235, 90, 70, 0.18)",
+        "$type": "color"
+      },
+      "liveInk": {
+        "$value": "#ff9b8c",
+        "$type": "color"
+      },
+      "box1Soft": {
+        "$value": "rgba(233, 181, 61, 0.16)",
+        "$type": "color"
+      },
+      "box1Ink": {
+        "$value": "#f0c96a",
+        "$type": "color"
+      },
+      "box2Soft": {
+        "$value": "rgba(63, 190, 156, 0.16)",
+        "$type": "color"
+      },
+      "box2Ink": {
+        "$value": "#6fdcc0",
+        "$type": "color"
+      },
+      "box3Soft": {
+        "$value": "rgba(123, 192, 67, 0.16)",
+        "$type": "color"
+      },
+      "box3Ink": {
+        "$value": "#a4dd77",
+        "$type": "color"
+      },
+      "box4Soft": {
+        "$value": "rgba(139, 124, 255, 0.16)",
+        "$type": "color"
+      },
+      "box4Ink": {
+        "$value": "#b4a9ff",
+        "$type": "color"
+      }
+    },
+    "background": {
+      "pattern": {
+        "$value": "radial-gradient(700px 420px at 92% -6%, rgba(255, 176, 32, 0.14), transparent 60%), radial-gradient(640px 420px at 0% 4%, rgba(109, 91, 246, 0.24), transparent 55%), radial-gradient(rgba(196, 181, 255, 0.14) 1.4px, transparent 1.4px)",
+        "$type": "other"
+      },
+      "patternSize": {
+        "$value": "auto, auto, 26px 26px",
+        "$type": "other"
+      }
+    }
+  },
+  "teensLight": {
+    "$description": "Bề mặt sáng cho theme Teens — lựa chọn ban ngày.",
+    "color": {
+      "bg": {
+        "$value": "#f5f3fb",
+        "$type": "color"
+      },
+      "bgElev": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "bgSoft": {
+        "$value": "#ece8fa",
+        "$type": "color"
+      },
+      "bgSink": {
+        "$value": "#f0edfa",
+        "$type": "color"
+      },
+      "ink": {
+        "$value": "#241b3d",
+        "$type": "color"
+      },
+      "ink2": {
+        "$value": "#433461",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "#6f6390",
+        "$type": "color"
+      },
+      "faint": {
+        "$value": "#9a8fb5",
+        "$type": "color"
+      },
+      "line": {
+        "$value": "#e4def4",
+        "$type": "color"
+      },
+      "lineStrong": {
+        "$value": "#d5ccec",
+        "$type": "color"
+      },
+      "card": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "primaryInk": {
+        "$value": "#5b47d6",
+        "$type": "color"
+      },
+      "onPrimary": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "primarySoft": {
+        "$value": "#eae5ff",
+        "$type": "color"
+      },
+      "navActive": {
+        "$value": "#eae5ff",
+        "$type": "color"
+      },
+      "accentSoft": {
+        "$value": "#ffe7e1",
+        "$type": "color"
+      },
+      "accentInk": {
+        "$value": "#b34a2e",
+        "$type": "color"
+      },
+      "sunSoft": {
+        "$value": "#fdf0d2",
+        "$type": "color"
+      },
+      "sunInk": {
+        "$value": "#7d5a0e",
+        "$type": "color"
+      },
+      "violetSoft": {
+        "$value": "#efe8ff",
+        "$type": "color"
+      },
+      "violetInk": {
+        "$value": "#6f36c9",
+        "$type": "color"
+      },
+      "overlay": {
+        "$value": "rgba(24, 16, 44, 0.45)",
+        "$type": "color"
+      }
+    },
+    "shadow": {
+      "xs": {
+        "$value": "0 1px 2px rgba(36, 27, 61, 0.05)",
+        "$type": "other"
+      },
+      "sm": {
+        "$value": "0 2px 4px rgba(36, 27, 61, 0.04), 0 10px 24px -18px rgba(36, 27, 61, 0.3)",
+        "$type": "other"
+      },
+      "md": {
+        "$value": "0 4px 10px rgba(36, 27, 61, 0.04), 0 24px 48px -30px rgba(36, 27, 61, 0.38)",
+        "$type": "other"
+      },
+      "lg": {
+        "$value": "0 8px 20px rgba(36, 27, 61, 0.06), 0 40px 80px -40px rgba(36, 27, 61, 0.45)",
+        "$type": "other"
+      }
+    },
+    "background": {
+      "pattern": {
+        "$value": "radial-gradient(820px 520px at 88% -10%, rgba(139, 124, 255, 0.16), transparent 60%), radial-gradient(700px 480px at -8% 18%, rgba(86, 224, 196, 0.14), transparent 55%)",
+        "$type": "other"
+      },
+      "patternSize": {
+        "$value": "auto",
+        "$type": "other"
+      }
+    }
+  },
+  "proDark": {
+    "$description": "Bề mặt tối cho theme Pro — navy đêm, mật độ dày.",
+    "color": {
+      "bg": {
+        "$value": "#0c141d",
+        "$type": "color"
+      },
+      "bgElev": {
+        "$value": "#131e2a",
+        "$type": "color"
+      },
+      "bgSoft": {
+        "$value": "#1a2736",
+        "$type": "color"
+      },
+      "bgSink": {
+        "$value": "#101a25",
+        "$type": "color"
+      },
+      "ink": {
+        "$value": "#eaf1f8",
+        "$type": "color"
+      },
+      "ink2": {
+        "$value": "#c0cfdf",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "#8fa2b6",
+        "$type": "color"
+      },
+      "faint": {
+        "$value": "#67798d",
+        "$type": "color"
+      },
+      "line": {
+        "$value": "rgba(170, 197, 226, 0.13)",
+        "$type": "color"
+      },
+      "lineStrong": {
+        "$value": "rgba(170, 197, 226, 0.24)",
+        "$type": "color"
+      },
+      "card": {
+        "$value": "#131e2a",
+        "$type": "color"
+      },
+      "primarySoft": {
+        "$value": "rgba(61, 125, 189, 0.18)",
+        "$type": "color"
+      },
+      "primaryInk": {
+        "$value": "#8fc0ee",
+        "$type": "color"
+      },
+      "navActive": {
+        "$value": "rgba(61, 125, 189, 0.18)",
+        "$type": "color"
+      },
+      "accentSoft": {
+        "$value": "rgba(214, 138, 44, 0.16)",
+        "$type": "color"
+      },
+      "accentInk": {
+        "$value": "#e8b169",
+        "$type": "color"
+      },
+      "sunSoft": {
+        "$value": "rgba(201, 154, 46, 0.16)",
+        "$type": "color"
+      },
+      "sunInk": {
+        "$value": "#e5c070",
+        "$type": "color"
+      },
+      "violetSoft": {
+        "$value": "rgba(91, 111, 184, 0.2)",
+        "$type": "color"
+      },
+      "violetInk": {
+        "$value": "#a6b4ee",
+        "$type": "color"
+      },
+      "overlay": {
+        "$value": "rgba(2, 6, 10, 0.66)",
+        "$type": "color"
+      },
+      "okSoft": {
+        "$value": "rgba(35, 170, 110, 0.18)",
+        "$type": "color"
+      },
+      "okInk": {
+        "$value": "#5fdcab",
+        "$type": "color"
+      },
+      "liveSoft": {
+        "$value": "rgba(235, 90, 70, 0.18)",
+        "$type": "color"
+      },
+      "liveInk": {
+        "$value": "#ff9b8c",
+        "$type": "color"
+      },
+      "box1Soft": {
+        "$value": "rgba(233, 181, 61, 0.16)",
+        "$type": "color"
+      },
+      "box1Ink": {
+        "$value": "#f0c96a",
+        "$type": "color"
+      },
+      "box2Soft": {
+        "$value": "rgba(63, 190, 156, 0.16)",
+        "$type": "color"
+      },
+      "box2Ink": {
+        "$value": "#6fdcc0",
+        "$type": "color"
+      },
+      "box3Soft": {
+        "$value": "rgba(123, 192, 67, 0.16)",
+        "$type": "color"
+      },
+      "box3Ink": {
+        "$value": "#a4dd77",
+        "$type": "color"
+      },
+      "box4Soft": {
+        "$value": "rgba(139, 124, 255, 0.16)",
+        "$type": "color"
+      },
+      "box4Ink": {
+        "$value": "#b4a9ff",
+        "$type": "color"
+      }
+    },
+    "background": {
+      "pattern": {
+        "$value": "radial-gradient(800px 460px at 96% -8%, rgba(61, 125, 189, 0.14), transparent 60%), linear-gradient(rgba(143, 192, 238, 0.05) 1px, transparent 1px)",
+        "$type": "other"
+      },
+      "patternSize": {
+        "$value": "auto, 100% 64px",
+        "$type": "other"
+      }
+    }
+  }
+}
