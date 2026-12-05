@@ -1,136 +1,186 @@
-# LinguaFlow — CSE122 / BTL-07
+# LinguaFlow
 
-Hệ thống hỗ trợ giảng dạy và học tập môn Ngoại ngữ (Tiếng Anh). Nguyên mẫu web đa trang, bốn vai trò, HTML/CSS/JavaScript ES6, Mock API và LocalStorage.
+**Giao diện học tiếng Anh cá nhân hóa** — demo UI/UX tương tác, xây bằng HTML/CSS/JavaScript thuần, tối ưu cho desktop và mobile.
 
-| Thông tin | Nội dung |
-|---|---|
-| Học phần | CSE122 — Phát triển ứng dụng Web cơ bản |
-| Lớp | CSE122-67TTNT02 |
-| Nhóm | AI Gánh Còng Lưng |
-| Nhóm trưởng | NGUYỄN HOÀ ĐÔNG |
-| Thành viên | PHAM XUAN PHU; NGUYEN ANH DUONG |
-| Nguyên tắc | Độ đầy đủ nghiệp vụ quan trọng hơn số lượng giao diện |
-| Phạm vi cốt lõi | Khách 3; Sinh viên 5; Giảng viên 5; Admin 3; thành phần dùng chung |
+LinguaFlow cá nhân hóa lộ trình **nghe – nói – đọc – viết – hội thoại AI** theo độ tuổi, trình độ, mục tiêu và sở thích; kèm hệ thống nhiệm vụ, chuỗi ngày, huy hiệu và phần thưởng nhẹ nhàng.
 
-## Mốc 1 và trạng thái minh chứng
+> Đây là bản demo portfolio: dữ liệu lưu cục bộ trong trình duyệt, không có backend, không gửi dữ liệu lên máy chủ.
 
-Mốc 1 chuẩn bị tổ chức nhóm, cấu trúc kho mã, phân tích nghiệp vụ, kiểm kê màn hình, hướng dẫn wireframe/mockup và bảng công việc. Nguyên mẫu hiện có là tài sản để nhóm kiểm chứng và học lại, không thay thế minh chứng thiết kế, Git hoặc giảng giải của sinh viên.
+---
 
-| Hạng mục | Trạng thái |
-|---|---|
-| Cấu trúc thư mục, mã nguồn và dữ liệu mẫu | Có trong thư mục dự án |
-| Tài liệu đề xuất, phân công, kiểm kê, đặc tả thiết kế | Đã soạn; chờ nhóm rà soát/phê duyệt |
-| 32 khung wireframe SVG Desktop/Mobile | Có tệp cục bộ; chưa đồng nghĩa đã dựng/duyệt trên Figma |
-| Kho Git cục bộ | Xem `docs/milestone-1-checklist.md` và trạng thái Git thực tế |
-| Kho GitHub, quyền truy cập, nhánh/PR trên GitHub | Chưa xác minh; không có URL được cung cấp |
-| File Figma/Canva và prototype tương tác trực tuyến | Chưa có link xác nhận; xem `design/figma-link.txt` |
-| Thẻ công việc và báo cáo trên LMS | Đã chuẩn bị nội dung; chưa đăng lên LMS |
-| Tự sửa của từng SV, peer review, video OBS | Nhóm cần thực hiện và gắn bằng chứng thật |
+## Chạy nhanh
 
-## Lịch và kiểm tra Mốc 1
+**Cách 1 — mở trực tiếp**
 
-Hạn theo brief: **06/12/2026** (UTC+07:00), chưa xác minh giờ đóng bài LMS. [Audit hiện trạng](docs/milestone-1-audit.md) phân biệt phần đã có/còn thiếu. [Kế hoạch chốt](docs/milestone-1-closeout-plan.md) phân việc ngày 02–06/12; [minh chứng](docs/milestone-1-evidence-index.md) và [review log](docs/milestone-1-review-log.md) chờ nhóm điền bằng chứng thật. Chưa đánh dấu Mốc 1 hoàn thành.
-
-Mốc 2: 20/12/2026; Mốc 3: 03/01/2027; Mốc 4: 15/01/2027 theo brief người dùng. Mọi prompt tiếp theo lưu ở [prompt log](docs/prompts-log.md), tổng hợp vào AI Usage Report.
-
-## Thành viên và trách nhiệm
-
-| Mã | Thành viên | Trách nhiệm chính | Trách nhiệm chéo |
-|---|---|---|---|
-| SV1 | NGUYỄN HOÀ ĐÔNG — Nhóm trưởng | Khách + Sinh viên; đề xuất, điều phối, báo cáo | UX/khả năng tiếp cận, responsive, review giao diện giảng viên |
-| SV2 | PHAM XUAN PHU | Giảng viên; dữ liệu, Mock API, logic JS | Review CRUD/validation, thiết kế và kiểm tra luồng liên vai trò |
-| SV3 | NGUYEN ANH DUONG | Admin; shell, điều hướng, hệ thống thành phần, tích hợp | Kiểm tra nhất quán dashboard, responsive, kiểm kê minh chứng |
-
-Chi tiết quyền sở hữu từng màn hình/task và người review: [team-assignment](docs/team-assignment.md), [screen-list](docs/screen-list.md).
-
-## Cấu trúc dự án
-
-```text
-README.md
-.gitignore
-.github/                       # Mẫu issue/task và pull request
-pages/                         # 15 HTML; trang khách đầu tiên ở index.html
-css/                           # style.css, extended.css
-js/                            # main.js, api.js, modules/, domain/, components/
-assets/data/db.json            # JSON gốc dùng bởi ứng dụng
-assets/data/localstorage.seed.json
-assets/audio/                  # Audio dự phòng mô phỏng
-docs/
-  project-proposal.md          # P1–P4, O1–O7, phạm vi và tiêu chí chấp nhận
-  team-assignment.md           # Phân công chính/chéo, review, bàn giao
-  screen-list.md               # 16 màn hình + màn hình/thành phần chung
-  lms-task-cards.md            # Danh sách thẻ Mốc 1 có DoD
-  lms-task-cards.csv           # Dữ liệu để copy/nhập theo khả năng của LMS
-  milestone-1-checklist.md     # Trạng thái và cổng nghiệm thu
-  git-workflow.md              # Quy trình Git/GitHub và minh chứng
-  source-register.md           # Nguồn và giới hạn đối chiếu
-  ai-usage-report.md           # Khai báo AI, phần SV tự sửa
-  architecture.md             # Luồng dữ liệu nền tảng
-  extended-architecture.md     # Thuật toán và module mở rộng
-  curriculum-guide.md         # Bộ học liệu nạp sẵn
-  manual-test.md               # Kịch bản kiểm tra
-design/
-  figma-link.txt               # Trạng thái link thiết kế; không bịa URL
-  wireframe-spec.md           # Bố cục 16 màn hình Desktop/Mobile
-  component-spec.md           # Tokens, variants, trạng thái, accessibility
-  prototype-flows.md          # Luồng prototype và checklist liên kết
-  wireframes/                 # SVG + trang xem cục bộ, 32 khung
-  mockups/README.md            # Quy ước xuất ảnh mockup sau khi nhóm dựng
-scripts/                       # Script dựng dữ liệu, wireframe và kiểm kê
-tests/                         # Kiểm tra dữ liệu, API và thuật toán
-index.html
-package.json
-db.json                        # Bản JSON chuẩn để dùng ngoài ứng dụng
+```
+Mở index.html bằng Chrome / Edge / Firefox / Safari
 ```
 
-## Chạy và xem nguyên mẫu
+**Cách 2 — static server** (khuyến nghị nếu muốn dùng micro nhận diện giọng nói thật)
 
-```sh
-python3 -m http.server 5179
+```bash
+# Python
+python -m http.server 5173
+
+# hoặc Node
+npx serve .
 ```
 
-Mở http://localhost:5179. Không mở trực tiếp file HTML bằng `file://` vì ES Modules/fetch cần HTTP. Xem wireframe tại http://localhost:5179/design/wireframes/.
+Mở `http://localhost:5173`.
 
-Trang chủ có **Đăng nhập demo**. Tài khoản mẫu: Nguyễn Hoà Đông (sinh viên), Nguyễn Thu Hà (giảng viên), Trần Đức Nam (admin). Đây là tên trong dữ liệu demo; Nguyễn Thu Hà/Trần Đức Nam không phải thành viên nhóm.
+Không cần cài đặt, build hay bundler. Font Google Fonts cần internet; khi offline, giao diện tự fallback về font hệ thống.
 
-Dữ liệu chỉ lưu trên trình duyệt theo origin. Hai tab cùng cổng có thể dùng hai vai trò; tab nhận thay đổi hiện “Tải dữ liệu mới”. Lưu nháp trước khi tải lại. Xác thực/quyền chỉ là mô phỏng frontend. Audio nói chỉ lưu metadata/kịch bản; không có đánh giá phát âm thật. Mọi AI là quy tắc cục bộ, cần người dùng xem xét.
+---
 
-## Quy ước Git/GitHub
+## Xem demo trong 1 phút
 
-Tên repo đề xuất: `cse122-67ttnt02-linguaflow-ai-ganh-cong-lung`. Đây là tên đề xuất, không phải URL repo đã được tạo.
+1. Mở trang chủ → bấm **Khám phá bản demo** để vào ngay Dashboard với hồ sơ **Minh Anh** (Adults, B1).
+2. Hoặc bấm một **thẻ độ tuổi** → đi qua 5 bước onboarding → làm placement → Dashboard.
+3. Thử đổi tuổi trong **Hồ sơ** để thấy 4 theme: Adults · Kids · Teens · Pro.
+4. Vào **Phần thưởng** → nhận thử thách tuần (đã đủ 5 ngày) → mua khung avatar.
+5. Làm một bài **Nghe** hoặc **Hội thoại AI** để thấy vòng XP + confetti.
 
-- `main`: phiên bản ổn định đã được nhóm kiểm tra.
-- `dev`: nhánh tích hợp; nhận PR từ các nhánh công việc.
-- `feature/<task-id>-<short-name>`: một nhiệm vụ có phạm vi rõ, ví dụ `feature/lf-m1-12-student-flashcard`.
-- Sửa lỗi dùng `fix/<task-id>-<short-name>`; tài liệu có thể dùng `docs/<task-id>-<short-name>`.
-- Quy trình: Task → branch từ `dev` → thay đổi → tự kiểm tra → commit → PR vào `dev` → thành viên khác review → merge → kiểm tra liên vai trò → PR `dev` vào `main` khi chốt mốc.
-- Không tự merge PR của mình khi chưa có review; không dùng force push vào `main`/`dev` trong quy trình nhóm đề xuất.
+Kịch bản demo chi tiết: [docs/04 · mục 6](docs/04-chuc-nang-tuong-tac.md#6-kịch-bản-demo-đề-xuất-5-phút).
 
-Conventional Commit:
+---
 
-```text
-feat: add flashcard review controls
-fix: prevent empty submission
-style: improve mobile assignment layout
-docs: add milestone one screen inventory
+## Tính năng
+
+- **Landing** giới thiệu dải số liệu, tình huống thật (quán cà phê, du lịch), 4 phong cách học theo độ tuổi, cách học, CTA; hiệu ứng hiện dần khi cuộn (tôn trọng giảm chuyển động).
+- **Onboarding 5 bước**: độ tuổi, mục tiêu, trình độ, sở thích, nhịp học — validate từng bước, xem trước theme.
+- **Placement**: 10 câu / 12 phút, timer, câu nghe có audio, kết quả theo 4 kỹ năng, xếp trình độ A1–C2.
+- **Dashboard**: mục tiêu ngày, XP/cấp, chuỗi, từ vựng, độ chính xác, biểu đồ tuần, radar kỹ năng, nhiệm vụ, bảng xếp hạng, sổ tay từ.
+- **Lộ trình**: 5 unit · 13 bài, trạng thái mở/khóa/xong, modal xem trước, checkpoint 3 câu.
+- **Luyện nghe**: trắc nghiệm + chính tả, audio TTS, gợi ý, chấm tương đồng.
+- **Luyện nói**: nghe mẫu, ghi âm (Web Speech hoặc mô phỏng), chấm theo từ, điểm trung bình.
+- **Luyện đọc**: bài theo chủ đề, chạm từ lưu sổ tay, nghe từng đoạn, quiz 2 câu.
+- **Luyện viết**: đếm từ, checklist, góp ý theo cấu trúc/từ khóa/độ dài, bài mẫu.
+- **Hội thoại AI**: 3 kịch bản, chọn câu hoặc tự gõ, điểm phản xạ, tổng kết.
+- **Phần thưởng**: nhiệm vụ ngày, thử thách tuần, 10 huy hiệu, cửa hàng, bảng xếp hạng.
+- **Hồ sơ**: đổi tên, theme theo tuổi, mục tiêu, sở thích, số phút, phong cách, âm thanh/chuyển động, reset.
+- **Accessibility**: skip link, focus-visible, ARIA, giảm chuyển động, tương phản chữ nền đạt AA (trừ ngoại lệ đã ghi).
+
+---
+
+## Cấu trúc
+
+```
+.
+├── index.html
+├── assets/
+│   ├── css/
+│   │   ├── tokens.css        # token + 4 theme + reset
+│   │   ├── components.css    # shell, button, card, input, modal…
+│   │   ├── screens.css       # landing, onboarding, placement
+│   │   ├── app-screens.css   # dashboard, path, rewards, profile
+│   │   └── practice.css      # listen, speak, read, write, chat
+│   └── js/
+│       ├── icons.js          # bộ icon SVG 24px
+│       ├── data.js           # nội dung, luật cá nhân hóa, seed
+│       ├── core.js           # store, router, ui, speech, Sfx, charts
+│       └── views/            # 12 view theo lifecycle render/mount
+├── design/
+│   ├── linguaflow.tokens.json  # token DTCG cho Tokens Studio
+│   └── linguaflow.themes.json  # 4 theme Tokens Studio
+├── docs/
+│   ├── 01-nghien-cuu-ui-ux.md
+│   ├── 02-he-thong-thiet-ke.md
+│   ├── 03-figma-handoff.md
+│   └── 04-chuc-nang-tuong-tac.md
+└── vibe_images/              # ảnh minh hoạ (linh vật, cà phê, du lịch)
 ```
 
-Có thể thêm scope: `docs(screen-list): map screens to owners`. Không dùng commit “update”, “done”, “final” không nêu thay đổi. Chi tiết thiết lập, nhánh thật, PR và bảo vệ nhánh xem [git-workflow](docs/git-workflow.md).
+---
 
-## Đọc tài liệu theo thứ tự
+## Route
 
-1. [Nguồn đối chiếu](docs/source-register.md) và [đề xuất dự án](docs/project-proposal.md).
-2. [Phân công](docs/team-assignment.md) và [kiểm kê màn hình](docs/screen-list.md).
-3. [Wireframe](design/wireframe-spec.md), [components](design/component-spec.md), [prototype](design/prototype-flows.md).
-4. [Thẻ LMS](docs/lms-task-cards.md) và [checklist Mốc 1](docs/milestone-1-checklist.md).
-5. [Khai báo AI](docs/ai-usage-report.md), [kiến trúc](docs/extended-architecture.md), [học liệu](docs/curriculum-guide.md).
+| Route | Màn hình |
+| --- | --- |
+| `#/` | Landing |
+| `#/onboard` | Onboarding 5 bước |
+| `#/placement` | Kiểm tra đầu vào |
+| `#/dashboard` | Tổng quan |
+| `#/path` | Lộ trình |
+| `#/listen` | Luyện nghe |
+| `#/speak` | Luyện nói |
+| `#/read` | Luyện đọc |
+| `#/write` | Luyện viết |
+| `#/chat` | Hội thoại AI |
+| `#/rewards` | Phần thưởng |
+| `#/profile` | Hồ sơ |
 
-## Kiểm tra và minh chứng
+Guard: chưa có hồ sơ → `#/onboard`; chưa làm placement → `#/placement`.
 
-`npm test` cần Node.js 20+ và chạy bộ kiểm tra hiện có. Thay đổi tài liệu không thay thế kiểm tra giao diện. Báo cáo các lượt kiểm tra trước nằm trong docs/verification.md, docs/extended-verification.md và docs/curriculum-verification.md; đó là lịch sử kiểm chứng theo phiên bản, không phải khẳng định mọi mục Mốc 1 đã được giảng viên duyệt.
+---
 
-Nhóm phải bổ sung link GitHub, PR, thiết kế, bảng LMS và minh chứng tự sửa thực tế. Mỗi giao diện thực tế được duyệt cần video OBS theo đề BTL; xác nhận lịch nộp từng loại minh chứng với thông báo LMS. Không đưa tệp ghi hình lớn, thông tin đăng nhập hoặc dữ liệu cá nhân thật vào repo.
+## Theme & token
 
-## Mở rộng học qua video (02/12/2026)
+| Theme | Đối tượng | Nhận diện |
+| --- | --- | --- |
+| `adults` (mặc định) | 18+ | Kem + xanh ngọc, Lora, bo góc vừa, thoáng |
+| `kids` | 6–10 | Kem ấm + tím/xanh, Baloo 2, bo góc lớn, nút to |
+| `teens` | 11–17 | Nền tối, gradient tím–mint, viền phát sáng |
+| `pro` | Đi làm | Navy trên trắng xám, bo góc nhỏ, mật độ dày |
 
-Sinh viên: [Học qua video](pages/student-video.html), cũng có trong sidebar/dashboard. Giảng viên: [Xây dựng học liệu → Video](pages/teacher-content-build.html). Đây là một màn mở rộng, không thay bất kỳ màn nào trong 16 core. Có 3 MP4 bài giảng gốc A2/B1/B2, transcript EN/VI theo mốc, tra từ/Cần ôn, bài tập và tiến độ riêng từng SV. Xem [kiến trúc và hướng dẫn video](docs/video-learning.md) và [kết quả kiểm chứng](docs/video-verification.md).
+Token nguồn: [design/linguaflow.tokens.json](design/linguaflow.tokens.json) · Theme: [design/linguaflow.themes.json](design/linguaflow.themes.json) · Tài liệu: [docs/02](docs/02-he-thong-thiet-ke.md).
+
+---
+
+## Dữ liệu demo
+
+- Lưu ở `localStorage` khoá `linguaflow.v1`.
+- Hồ sơ mẫu: Minh Anh — 1320 XP, 240 xu, chuỗi 12 ngày, 4 bài lộ trình đã xong.
+- Reset: **Hồ sơ → Đặt lại**, hoặc chạy trong Console:
+
+```js
+localStorage.removeItem("linguaflow.v1"); location.reload();
+```
+
+---
+
+## Tài liệu bàn giao
+
+| Tài liệu | Nội dung |
+| --- | --- |
+| [01 · Nghiên cứu UI/UX](docs/01-nghien-cuu-ui-ux.md) | Benchmark 17 sản phẩm trong/ngoài nước, pattern, nguyên tắc thiết kế |
+| [02 · Hệ thống thiết kế](docs/02-he-thong-thiet-ke.md) | Token, typography, màu & tương phản, layout, component, motion, a11y |
+| [03 · Handoff Figma](docs/03-figma-handoff.md) | Import Tokens Studio, variable modes, inventory frame/component, prototype, QA |
+| [04 · Chức năng tương tác](docs/04-chuc-nang-tuong-tac.md) | Từng màn hình, hệ thống dùng chung, schema, kịch bản demo, responsive, hạn chế |
+
+Figma: bản demo không kèm file `.fig`; `design/*.json` + tài liệu 03 là bản thay thế để dựng lại 1:1.
+
+---
+
+## Đã kiểm thử
+
+- Responsive 390 / 504 / 920 / 1024 / 1440px trên 12 màn — không tràn ngang.
+- Desktop: sidebar 268px; mobile ≤920px: bottom nav + focus mode cho practice.
+- Tương phản chữ–nền nội dung ≥4.5:1 sau khi thêm token `*-ink`; ngoại lệ CTA gradient/avatar đã ghi rõ.
+- Bàn phím: skip link, focus-visible, Escape đóng modal.
+
+Chi tiết: [docs/04 · mục 7–9](docs/04-chuc-nang-tuong-tac.md#7-kiểm-thử-responsive).
+
+---
+
+## Hạn chế đã biết
+
+- Không backend/auth; dữ liệu chỉ trong trình duyệt.
+- TTS phụ thuộc giọng cài trên máy; nhận diện giọng nói bị mô phỏng khi mở `file://`.
+- Chấm viết/hội thoại bằng heuristic, không gọi LLM.
+- Dữ liệu nền là seed cố định; XP có thể cày lại; `pathDone` tăng ở mọi hoạt động (chủ ý cho demo).
+- Một số vật phẩm cửa hàng chỉ mang tính trưng bày.
+
+Danh sách đầy đủ: [docs/04 · mục 9](docs/04-chuc-nang-tuong-tac.md#9-đơn-giản-hoá-đã-biết-demo-không-phải-production).
+
+---
+
+## Ghi nhận
+
+- Font: Be Vietnam Pro, Lora, Baloo 2 (Google Fonts, SIL Open Font License).
+- Icon: bộ SVG tự vẽ theo phong cách stroke 24px.
+- Ảnh gốc trong `vibe_images/` (linh vật Lumi, quán cà phê, thành phố du lịch); bản đã nén dùng trên giao diện nằm ở `assets/img/` (JPEG, tổng ~410 KB).
+- Nội dung tiếng Anh và tiếng Việt biên soạn cho bản demo, không trích từ giáo trình có bản quyền.
+
+---
+
+**LinguaFlow** · Learn at your flow.

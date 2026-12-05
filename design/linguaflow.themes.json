@@ -1,0 +1,102 @@
+{
+  "$description": "Tokens Studio — bộ theme cho LinguaFlow. Mỗi theme = set 'global' (source) + một set tuổi (enabled). Import cùng linguaflow.tokens.json.",
+  "$themes": [
+    {
+      "id": "linguaflow-adults",
+      "name": "Adults · mặc định",
+      "group": "Độ tuổi",
+      "description": "Người lớn: nền kem, xanh ngọc, chữ Lora cho tiêu đề, bo góc vừa, mật độ thoáng.",
+      "selectedTokenSets": {
+        "global": "source",
+        "adults": "enabled"
+      }
+    },
+    {
+      "id": "linguaflow-kids",
+      "name": "Kids · 6–10",
+      "group": "Độ tuổi",
+      "description": "Nhi đồng: nền kem ấm, tím–xanh sáng, chữ Baloo 2 tròn, bo góc lớn, nút cao hơn.",
+      "selectedTokenSets": {
+        "global": "source",
+        "kids": "enabled"
+      }
+    },
+    {
+      "id": "linguaflow-teens",
+      "name": "Teens · 11–17",
+      "group": "Độ tuổi",
+      "description": "Thiếu niên: nền tối, gradient tím–mint, viền phát sáng, tương phản cao.",
+      "selectedTokenSets": {
+        "global": "source",
+        "teens": "enabled"
+      }
+    },
+    {
+      "id": "linguaflow-pro",
+      "name": "Pro · chuyên nghiệp",
+      "group": "Độ tuổi",
+      "description": "Người đi làm: navy trên trắng xám, bo góc nhỏ, mật độ dày, ít trang trí.",
+      "selectedTokenSets": {
+        "global": "source",
+        "pro": "enabled"
+      }
+    },
+    {
+      "id": "linguaflow-adults-dark",
+      "name": "Adults · nền tối",
+      "group": "Bề mặt",
+      "description": "Adults chuyển sang nền xanh đen dịu cho buổi tối.",
+      "selectedTokenSets": {
+        "global": "source",
+        "adults": "enabled",
+        "adultsDark": "enabled"
+      }
+    },
+    {
+      "id": "linguaflow-kids-dark",
+      "name": "Kids · nền tối",
+      "group": "Bề mặt",
+      "description": "Kids ban đêm: nền tím đậm, chữ sáng, giữ bo góc lớn.",
+      "selectedTokenSets": {
+        "global": "source",
+        "kids": "enabled",
+        "kidsDark": "enabled"
+      }
+    },
+    {
+      "id": "linguaflow-teens-light",
+      "name": "Teens · nền sáng",
+      "group": "Bề mặt",
+      "description": "Teens dùng ban ngày: nền tím nhạt, chữ tối.",
+      "selectedTokenSets": {
+        "global": "source",
+        "teens": "enabled",
+        "teensLight": "enabled"
+      }
+    },
+    {
+      "id": "linguaflow-pro-dark",
+      "name": "Pro · nền tối",
+      "group": "Bề mặt",
+      "description": "Pro ban đêm: navy đậm, giữ mật độ dày.",
+      "selectedTokenSets": {
+        "global": "source",
+        "pro": "enabled",
+        "proDark": "enabled"
+      }
+    }
+  ],
+  "$metadata": {
+    "tokenSetOrder": [
+      "global",
+      "adults",
+      "kids",
+      "teens",
+      "pro",
+      "adultsDark",
+      "kidsDark",
+      "teensLight",
+      "proDark"
+    ]
+  }
+}
