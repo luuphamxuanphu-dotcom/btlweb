@@ -1,0 +1,14 @@
+# Trạng thái FreeLLMAPI · 03/12/2026
+
+- Tiến trình PID 1634 đang chạy từ `/Volumes/FreeLLMAPI 0.16.57-arm64/FreeLLMAPI.app/Contents/MacOS/FreeLLMAPI`; `lsof` ghi nhận một listener ở `127.0.0.1:31415`. Không khởi chạy bản trong Applications.
+- Cả DMG và Applications đều báo phiên bản `0.16.57`, kiến trúc `arm64`. DMG trong Downloads có SHA-256 `a4938c5742759fb2a65fe77f817a8861fa13edbaa089d3458c3a9d0b0bba6515`, khớp [asset v0.16.57 do nhà phát hành công bố](https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.57).
+- `codesign --verify --deep --strict` báo `invalid signature` cho cả hai bản app. `codesign -dv` thấy TeamIdentifier `345756K43U` nhưng Authority unavailable; chưa chứng minh Developer ID hợp lệ. `spctl` báo lỗi nội bộ, `stapler validate` không xác nhận được. Chữ ký commit GitHub và checksum DMG không thay thế xác minh chữ ký app.
+- Chưa tìm được bản phát hành macOS có chữ ký hợp lệ để chuyển sang chạy. Không tắt Gatekeeper, ký lại app, xóa dữ liệu hoặc đổi cấu hình Codex. Phương án build server từ nguồn chính thức cần xác minh commit và phụ thuộc trước khi chạy; chưa thực hiện.
+- Đã tải thêm ZIP arm64 từ cùng release chính thức vào `/private/tmp`, SHA-256 `b648c1efb54f647e0824e33a29098a0ab234fb8f321ee38b67ab24e245aae126` khớp release. App trích xuất từ ZIP vẫn báo `invalid signature` và `spctl` lỗi nội bộ; không cài/chạy bản này. ZIP không giải quyết được vấn đề chữ ký.
+- Gateway trả HTTP 200 ở `/`, còn `/v1/models` không có khóa trả 401 như dự kiến. Chỉ gửi prompt thử công khai, không gửi mã nguồn hoặc dữ liệu người học qua gateway khi bản chạy chưa qua kiểm tra toàn vẹn.
+- Log `freeapi.log` ghi `UND_ERR_CONNECT_TIMEOUT` tới Kilo/OVH và các lần `ENOTFOUND` sau khi máy thức dậy; gateway giữ trạng thái key `healthy` dù phép kiểm tra mạng thất bại. Chưa có bằng chứng lỗi do kích thước context, chờ token đầu tiên hay streaming. Không tăng timeout; [tài liệu nhà phát hành](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/troubleshooting/01-common-issues.md) chỉ đề xuất keepalive cho lỗi chờ header của stream, không giải quyết lỗi kết nối/DNS này.
+- Lần kiểm tra 03/12 07:20, DNS và HTTPS tới Kilo/OVH/AI Horde đã hoạt động, không đổi proxy/VPN. Bốn model cấu hình đều trả lời câu công khai `Reply with exactly OK.` trên Playground. Chỉ có chat thử, không gửi mã nguồn hoặc dữ liệu người học; chữ ký app vẫn chưa hợp lệ.
+
+Xem [Benchmark Report](BENCHMARK-REPORT.md), [Model Registry](MODEL-REGISTRY.md) và [hàng đợi](TASK-QUEUE.md).
+
+**Kiểm tra lại 03/12/2026 10:52 +0700:** gateway `127.0.0.1:31415` từ chối kết nối và không có listener. Trạng thái PID/Playground ở trên là lịch sử sáng cùng ngày, không còn xác nhận hiện tại. Không khởi chạy lại app đang có chữ ký không hợp lệ. Phiên Kilo trong VS Code có bộ chọn `openai-compatible` cũ dù tệp cấu hình global đặt `freellmapi/auto`; chưa giao nhiệm vụ code mới qua Kilo. Codex tiếp tục S01 trong repo.

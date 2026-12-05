@@ -1,0 +1,363 @@
+/* Trang Talk with LinguaFlow: khung mô phỏng + lớp phủ thông báo AI đang phát triển. */
+.talk-page {
+  position: relative;
+  min-width: 0;
+}
+.talk-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.talk-breadcrumb strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.talk-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.talk-meta {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.talk-heading h1 {
+  font-size: 1.9rem;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.talk-modes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.talk-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+  gap: 22px;
+  align-items: start;
+}
+.talk-stage-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  padding: 0;
+  overflow: hidden;
+}
+.talk-scene-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.talk-ai {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.talk-ai-avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 0.72rem;
+}
+.talk-ai strong {
+  display: block;
+  font-size: 0.92rem;
+}
+.talk-ai small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  display: block;
+  max-width: 380px;
+}
+.talk-scene-tools {
+  gap: 8px;
+}
+.talk-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 6px 11px;
+  white-space: nowrap;
+}
+.talk-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e04848;
+}
+.talk-orb-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  text-align: center;
+  padding: 36px 20px;
+}
+.talk-orb {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid #dbe6fb;
+  background: #f4f7fe;
+  color: #7a8dab;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 12px #f4f7fe;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.talk-orb:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 14px #eaf1fe;
+}
+.talk-orb .icon {
+  width: 26px;
+  height: 26px;
+}
+.talk-orb-wrap p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.talk-warning {
+  margin: 0 20px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #b42318;
+  font-size: 0.8rem;
+}
+.talk-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 20px;
+}
+.talk-mic {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.talk-mic .icon {
+  width: 19px;
+  height: 19px;
+}
+.talk-wave {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+.talk-wave i {
+  width: 2px;
+  border-radius: 2px;
+  background: #c9d8f4;
+  flex-shrink: 0;
+}
+.talk-side {
+  gap: 16px;
+}
+.talk-photo {
+  position: relative;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0c3b91;
+}
+.talk-photo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.talk-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 14px 10px;
+  background: linear-gradient(180deg, transparent, #07265fd9);
+  color: #dce7ff;
+  font-size: 0.72rem;
+}
+.talk-side .card {
+  padding: 18px 20px;
+}
+.talk-side h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+.talk-side p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.talk-task ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.talk-task li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.85rem;
+}
+.talk-task li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.talk-hint p {
+  margin-bottom: 12px;
+}
+.talk-hint .btn .icon {
+  width: 15px;
+  height: 15px;
+}
+.talk-fix p {
+  color: var(--muted);
+}
+/* Lớp phủ ngoài: chặn thao tác và báo tính năng chưa sẵn sàng. */
+.talk-coming {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(244, 246, 251, 0.62);
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+  border-radius: 18px;
+}
+body.dark .talk-coming {
+  background: rgba(18, 24, 38, 0.68);
+}
+.talk-coming-card {
+  width: min(460px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 24px 60px #0f1e3d1f;
+}
+.talk-coming-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 16px;
+  border-radius: 16px;
+  background: var(--soft);
+  color: var(--primary);
+}
+.talk-coming-icon .icon {
+  width: 24px;
+  height: 24px;
+}
+.talk-coming-card .eyebrow {
+  margin: 0 0 8px;
+}
+.talk-coming-card h2 {
+  font-size: 1.3rem;
+  margin: 0 0 10px;
+}
+.talk-coming-card p {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+}
+.talk-coming-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.talk-coming-card .small {
+  margin: 0;
+  font-size: 0.75rem;
+}
+@media (max-width: 1100px) {
+  .talk-workspace {
+    grid-template-columns: 1fr;
+  }
+  .talk-stage-card {
+    min-height: 480px;
+  }
+}
+@media (max-width: 760px) {
+  .talk-heading h1 {
+    font-size: 1.55rem;
+  }
+  .talk-modes {
+    width: 100%;
+  }
+  .talk-modes .btn {
+    flex: 1;
+    min-height: 40px;
+  }
+  .talk-scene-head {
+    padding: 14px 16px;
+  }
+  .talk-scene-tools {
+    width: 100%;
+  }
+  .talk-warning {
+    margin: 0 16px;
+  }
+  .talk-foot {
+    padding: 14px 16px 18px;
+    flex-wrap: wrap;
+  }
+  .talk-wave {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .talk-coming {
+    place-items: start center;
+    padding: 14px;
+    overflow-y: auto;
+  }
+  .talk-coming-card {
+    padding: 24px 20px;
+  }
+  .talk-coming-actions .btn {
+    width: 100%;
+  }
+}

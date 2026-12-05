@@ -1,0 +1,1429 @@
+/* Trang luyện tập mở rộng: cùng token với style.css, ưu tiên đọc thoáng và rõ trạng thái. */
+.study-layout {
+  grid-template-columns: minmax(248px, 0.72fr) minmax(0, 1.65fr);
+  gap: 24px;
+}
+.study-side {
+  padding: 18px;
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+}
+.study-side .card-head {
+  margin-bottom: 14px;
+}
+.study-filters {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.study-filters .row {
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.study-filters input,
+.study-filters select {
+  padding: 9px 11px;
+  font-size: 0.82rem;
+  background: var(--bg);
+}
+.study-list {
+  display: grid;
+  gap: 5px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 140px;
+  padding-right: 4px;
+}
+.study-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.study-item:hover {
+  background: var(--bg);
+}
+.study-item.active {
+  background: var(--soft);
+  border-color: var(--primary);
+}
+.study-letter {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.study-item.active .study-letter {
+  background: var(--surface);
+}
+.study-item-main {
+  display: grid;
+  min-width: 0;
+}
+.study-item-main strong {
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.study-item-main small {
+  color: var(--muted);
+  font-size: 0.73rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.study-item-tail {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.study-done {
+  display: inline-grid;
+  place-items: center;
+  color: var(--green);
+}
+.study-done .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Phát âm */
+.pronounce-studio {
+  padding: 28px 30px;
+  min-height: 560px;
+}
+.studio-hero {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.studio-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.studio-word {
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  margin: 12px 0 6px;
+  color: var(--ink);
+}
+.studio-ipa {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin: 0;
+}
+.studio-ipa span {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.82rem;
+}
+.studio-meaning {
+  color: var(--ink);
+  font-size: 1.05rem;
+  margin: 10px 0 0;
+}
+.studio-speak {
+  margin-top: 18px;
+}
+.studio-sentence {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: var(--soft);
+  border-radius: 13px;
+}
+.studio-sentence p:first-child {
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.studio-sentence p:last-child {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.studio-practice {
+  margin-top: 26px;
+}
+.studio-practice-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+}
+.studio-practice-head h3 {
+  margin: 4px 0 0;
+}
+.mic-stage {
+  margin-top: 16px;
+  padding: 26px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.mic-orb {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--primary);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.mic-orb .icon {
+  width: 32px;
+  height: 32px;
+}
+.mic-orb.is-recording {
+  background: #ffe7eb;
+  border-color: #f3c4cc;
+  color: var(--red);
+  animation: mic-pulse 1.6s ease-in-out infinite;
+}
+@keyframes mic-pulse {
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 10px #ffe7eb66;
+  }
+}
+.wave-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+}
+.wave-bars i {
+  width: 3px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.mic-orb.is-recording ~ .wave-bars i {
+  background: var(--primary);
+  animation: wave 0.9s ease-in-out infinite;
+}
+.wave-bars i:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.wave-bars i:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.wave-bars i:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.wave-bars i:nth-child(5) {
+  animation-delay: 0.15s;
+}
+.wave-bars i:nth-child(6) {
+  animation-delay: 0.25s;
+}
+.wave-bars i:nth-child(7) {
+  animation-delay: 0.35s;
+}
+.wave-bars i:nth-child(8) {
+  animation-delay: 0.2s;
+}
+.wave-bars i:nth-child(9) {
+  animation-delay: 0.1s;
+}
+@keyframes wave {
+  50% {
+    height: 20px;
+  }
+}
+.mic-stage [data-recorder-state] {
+  font-size: 0.88rem;
+}
+.mic-stage p {
+  margin: 0;
+}
+.mic-stage audio {
+  width: min(420px, 100%);
+  margin-top: 4px;
+}
+.studio-actions {
+  margin-top: 14px;
+}
+.studio-mark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.studio-mark p {
+  margin: 0;
+  max-width: 430px;
+}
+.studio-mark .btn {
+  flex-shrink: 0;
+}
+.studio-details {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.studio-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+.studio-details p {
+  margin: 8px 0 0;
+}
+
+/* Luyện đọc + ngữ pháp dùng chung nhịp đọc */
+.reader,
+.grammar-detail {
+  padding: 0;
+  overflow: hidden;
+}
+.reader-head,
+.grammar-head {
+  padding: 26px 30px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.reader-kicker {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.reader-head h2,
+.grammar-head h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--ink);
+}
+.reader-meta {
+  margin: 7px 0 0;
+  font-size: 0.85rem;
+}
+.reader-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.reader-font {
+  display: flex;
+  gap: 6px;
+}
+.reader-font .btn {
+  min-width: 42px;
+}
+.reading-word-slot {
+  padding: 0 30px;
+}
+.reading-word-slot:empty {
+  display: none;
+}
+.reading-word-slot {
+  padding-top: 18px;
+}
+.reading-word-card {
+  border-color: var(--primary);
+  padding: 16px 18px;
+  background: var(--soft);
+  box-shadow: none;
+}
+.reading-word-card strong {
+  font-size: 1.1rem;
+}
+.reading-word-card .studio-ipa {
+  font-size: 0.85rem;
+}
+.passage {
+  padding: 24px 30px 8px;
+  color: var(--ink);
+  line-height: 2;
+  font-size: 1.02rem;
+}
+.passage p {
+  color: var(--ink);
+  margin: 0 0 1.05em;
+}
+.passage-line {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 1.05em;
+}
+.passage-line p {
+  margin: 0;
+}
+.passage-speaker {
+  padding-top: 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.word-tag {
+  border: 0;
+  background: transparent;
+  padding: 0 1px;
+  color: var(--ink);
+  font: inherit;
+  border-bottom: 2px dotted var(--primary);
+  border-radius: 0;
+}
+.word-tag:hover {
+  background: var(--soft);
+  color: var(--primary);
+}
+.reading-vocab {
+  margin: 8px 30px 24px;
+  padding: 16px 18px;
+  background: var(--bg);
+  border-radius: 13px;
+}
+.reading-vocab h3 {
+  font-size: 0.95rem;
+  margin: 0;
+}
+.reading-vocab .row {
+  margin-bottom: 10px;
+}
+.word-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.word-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-align: left;
+}
+.word-chip:hover {
+  border-color: var(--primary);
+  background: var(--soft);
+}
+.word-chip span,
+.word-chip small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+#reading-form,
+.grammar-practice {
+  padding: 0 30px 26px;
+}
+.reader-question-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.reader-question-head h3 {
+  margin: 0;
+}
+.reading-question,
+.grammar-question {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 18px;
+  margin: 0 0 14px;
+  background: var(--surface);
+}
+.reading-question legend,
+.grammar-question legend {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+  line-height: 1.5;
+  font-size: 0.92rem;
+  padding: 0 6px;
+  color: var(--ink);
+}
+.reading-question legend span,
+.grammar-question legend span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.option.locked {
+  cursor: default;
+}
+.option.locked:hover {
+  background: var(--bg);
+}
+.reading-question .correct,
+.grammar-question .correct {
+  padding: 10px 14px;
+  border-radius: 0 9px 9px 0;
+}
+.reading-question .correct p,
+.grammar-question .correct p,
+.reading-question .incorrect p,
+.grammar-question .incorrect p {
+  color: inherit;
+  margin: 4px 0 0;
+}
+.reader-submit {
+  margin-top: 18px;
+}
+.reader-submit .btn.primary {
+  min-width: 200px;
+}
+.reading-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.result-summary p {
+  color: var(--ink);
+}
+
+/* Ngữ pháp */
+.grammar-focus {
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+.grammar-rules,
+.grammar-examples {
+  margin: 20px 30px 0;
+  padding: 18px 20px;
+  border-radius: 13px;
+  background: var(--soft);
+}
+.grammar-rules h3,
+.grammar-examples h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+.grammar-rules ul {
+  margin: 0;
+  padding-left: 19px;
+}
+.grammar-rules li {
+  margin: 7px 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.grammar-examples {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.grammar-examples p {
+  margin: 0;
+  padding: 9px 12px;
+  border-left: 3px solid var(--primary);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.grammar-examples p + p {
+  margin-top: 7px;
+}
+.grammar-practice {
+  padding-top: 8px;
+}
+.grammar-practice .reader-question-head {
+  margin-top: 10px;
+}
+
+/* Từ điển */
+.dict-hero {
+  padding: 28px 30px;
+  margin-bottom: 24px;
+  background:
+    radial-gradient(circle at 92% 10%, var(--soft) 0 140px, transparent 141px),
+    var(--surface);
+  overflow: hidden;
+}
+.dict-hero h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  margin: 6px 0 4px;
+  letter-spacing: -0.03em;
+}
+.dict-hero > p:not(.eyebrow) {
+  max-width: 640px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.dict-search {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 14px;
+  max-width: 720px;
+}
+.dict-search input {
+  flex: 1;
+  padding: 13px 16px;
+  font-size: 1rem;
+  border-radius: 11px;
+}
+.dict-search .btn {
+  flex-shrink: 0;
+  padding-inline: 22px;
+}
+.dict-quick {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dict-quick .word-chip {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 9px 14px;
+}
+.dict-quick .word-chip span {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+.dict-quick .word-chip strong {
+  font-size: 1rem;
+}
+.dict-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+.dict-result {
+  min-height: 430px;
+  padding: 28px 30px;
+}
+.dict-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.dict-head h2 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  margin: 8px 0 4px;
+  color: var(--ink);
+}
+.dict-head .btn {
+  flex-shrink: 0;
+}
+.dict-meaning h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin: 22px 0 8px;
+}
+.dict-meaning ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.dict-meaning li {
+  margin: 10px 0;
+  color: var(--ink);
+}
+.dict-meaning li > p {
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+.dict-example {
+  margin: 6px 0 4px;
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+  font-style: italic;
+}
+.dict-save {
+  display: grid;
+  gap: 9px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.dict-save h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.dict-save p {
+  margin: 0;
+}
+.dict-save label {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+}
+.dict-save-row {
+  display: flex;
+  gap: 10px;
+}
+.dict-save-row input {
+  flex: 1;
+}
+.dict-save-row .btn {
+  flex-shrink: 0;
+}
+.dict-source {
+  margin: 20px 0 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+  word-break: break-word;
+}
+.dict-source a {
+  text-decoration: underline;
+}
+.dict-error {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 40px 8px;
+}
+.dict-error h2 {
+  margin: 4px 0 0;
+  font-size: 1.3rem;
+}
+.dict-error p {
+  margin: 0;
+  max-width: 460px;
+}
+.empty-symbol {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--primary);
+}
+.dict-welcome {
+  min-height: 360px;
+  display: grid;
+  align-content: center;
+}
+.dict-wod h2 {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  margin: 12px 0 4px;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.dict-wod p {
+  margin: 6px 0;
+  max-width: 520px;
+}
+.dict-wod .row {
+  margin-top: 16px;
+}
+.saved-words {
+  display: grid;
+  gap: 5px;
+}
+.saved-word {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.saved-word:hover {
+  background: var(--bg);
+}
+.saved-word span {
+  display: grid;
+  min-width: 0;
+}
+.saved-word strong {
+  font-size: 0.88rem;
+}
+.saved-word small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.saved-word .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.dict-mini-list {
+  display: grid;
+  gap: 3px;
+  margin-top: 10px;
+}
+.dict-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.dict-mini:hover {
+  background: var(--bg);
+}
+.dict-mini > span:first-child {
+  display: grid;
+  min-width: 0;
+}
+.dict-mini strong {
+  font-size: 0.86rem;
+}
+.dict-mini small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* Dark mode */
+body.dark .mic-orb.is-recording {
+  background: #40222b;
+  border-color: #64303d;
+}
+body.dark .correct {
+  background: #122f27;
+  color: #9fe6cf;
+}
+body.dark .incorrect {
+  background: #3a1b22;
+  color: #ffb3c0;
+}
+body.dark .badge.green {
+  background: #173c32;
+  color: #8fe0c7;
+}
+body.dark .badge.amber {
+  background: #3a2d16;
+  color: #f4c979;
+}
+body.dark .word-chip,
+body.dark .study-item.active .study-letter {
+  background: var(--surface);
+}
+
+@media (max-width: 1150px) {
+  .study-layout,
+  .dict-layout {
+    grid-template-columns: 1fr;
+  }
+  .study-side {
+    position: static;
+    max-height: none;
+  }
+  .study-list {
+    max-height: 320px;
+  }
+  .dict-result {
+    min-height: 380px;
+  }
+}
+@media (max-width: 760px) {
+  .pronounce-studio {
+    padding: 22px 20px;
+    min-height: 0;
+  }
+  .reader-head,
+  .grammar-head {
+    padding: 20px;
+  }
+  .passage {
+    padding: 20px;
+  }
+  .passage-line {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .passage-speaker {
+    padding-top: 0;
+    margin-bottom: 2px;
+  }
+  .reading-vocab {
+    margin: 6px 20px 20px;
+  }
+  .reading-word-slot {
+    padding: 16px 20px 0;
+  }
+  #reading-form,
+  .grammar-practice {
+    padding: 0 20px 22px;
+  }
+  .grammar-rules,
+  .grammar-examples {
+    margin: 18px 20px 0;
+  }
+  .dict-hero {
+    padding: 22px 20px;
+  }
+  .dict-result {
+    padding: 22px 20px;
+  }
+  .dict-search {
+    flex-direction: column;
+  }
+  .dict-search .btn {
+    width: 100%;
+  }
+  .studio-mark {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .studio-practice-head {
+    flex-direction: column;
+  }
+  .reader-tools {
+    align-items: flex-start;
+  }
+  .dict-save-row {
+    flex-direction: column;
+  }
+  .dict-save-row .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .study-side {
+    padding: 14px;
+  }
+  .study-item {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+  .study-letter {
+    width: 30px;
+    height: 30px;
+  }
+  .studio-word {
+    font-size: 2.6rem;
+  }
+  .reading-question,
+  .grammar-question {
+    padding: 14px;
+  }
+  .option {
+    align-items: flex-start;
+    font-size: 0.88rem;
+  }
+}
+
+/* ===== Từ điển: bộ lọc, trạng thái, danh sách kết quả, lịch sử (05/12/2026) ===== */
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--primary);
+}
+.btn.ghost:hover {
+  background: var(--soft);
+}
+/* .btn đặt display riêng nên cần ép thuộc tính hidden thắng. */
+.btn[hidden] {
+  display: none;
+}
+.dict-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.dict-filters label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.dict-filters select {
+  min-width: 150px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+#dict-input[aria-invalid="true"],
+#dict-meaning[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 18%, transparent);
+}
+.dict-loading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.dict-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--primary);
+  animation: dict-spin 0.8s linear infinite;
+}
+@keyframes dict-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dict-skeleton {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.dict-skeleton i {
+  display: block;
+  height: 54px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--bg) 0%, var(--soft) 50%, var(--bg) 100%);
+  background-size: 200% 100%;
+  animation: dict-shimmer 1.4s ease-in-out infinite;
+}
+.dict-skeleton i:nth-child(2) {
+  width: 86%;
+}
+.dict-skeleton i:nth-child(3) {
+  width: 70%;
+}
+@keyframes dict-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.empty-symbol.is-error {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  color: var(--red);
+}
+.dict-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 36px 8px;
+}
+.dict-empty h2 {
+  margin: 4px 0 0;
+  font-size: 1.25rem;
+}
+.dict-empty p {
+  margin: 0;
+  max-width: 480px;
+}
+.dict-empty .row {
+  justify-content: center;
+  margin-top: 6px;
+}
+.dict-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.dict-results-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.dict-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dict-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.dict-row:last-child {
+  border-bottom: 0;
+}
+.dict-row-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(130px, 0.8fr) minmax(0, 1.4fr);
+  grid-template-areas: "word meaning" "word tags";
+  column-gap: 16px;
+  row-gap: 4px;
+  padding: 14px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  border-radius: 10px;
+}
+.dict-row-main:hover {
+  background: var(--bg);
+}
+.dict-row-word {
+  grid-area: word;
+  display: grid;
+  align-content: start;
+}
+.dict-row-word strong {
+  font-size: 1.05rem;
+}
+.dict-row-word small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.dict-row-meaning {
+  grid-area: meaning;
+  font-size: 0.9rem;
+}
+.dict-row-tags {
+  grid-area: tags;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.dict-row > .btn {
+  flex-shrink: 0;
+}
+.dict-back {
+  margin: -6px 0 10px -10px;
+}
+.dict-contexts {
+  margin: 0;
+  padding-left: 18px;
+}
+.dict-contexts li {
+  margin: 8px 0;
+}
+.dict-contexts p {
+  margin: 0;
+}
+.history-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+.history-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.history-chip .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+.dict-history .empty,
+.saved-words .empty {
+  padding: 18px 8px;
+}
+
+/* ===== Phát âm: âm tiết IPA, mẹo ẩn, mục luyện, chấm điểm (05/12/2026) ===== */
+.ipa-syllables {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 0 8px;
+  font-family: inherit;
+}
+.ipa-syl {
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.ipa-syl.is-primary {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+}
+body.dark .ipa-syl.is-primary {
+  color: #0b1220;
+}
+.ipa-syl.is-secondary {
+  background: var(--soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+.disclosure {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.disclosure .note {
+  margin: 10px 0 0;
+  background: var(--surface);
+}
+.tip-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.tip-list li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 0.88rem;
+}
+.tip-list strong {
+  color: var(--primary);
+}
+.pronounce-progress {
+  margin: 20px 0 10px;
+}
+.pronounce-progress h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+.practice-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.practice-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.practice-item.active {
+  border-color: var(--primary);
+  background: var(--soft);
+}
+.practice-text {
+  min-width: 0;
+}
+.practice-text p {
+  margin: 2px 0 0;
+}
+.practice-text p[lang="en"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.practice-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.practice-target {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.mic-stage [data-recorder-state].is-error {
+  color: var(--red);
+}
+.self-check {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.self-check:disabled {
+  opacity: 0.55;
+}
+.self-check legend {
+  padding: 0 6px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+.check-row input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.studio-score-row {
+  margin-top: 12px;
+  align-items: center;
+}
+.score-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 18px;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--primary);
+}
+.score-card.is-good {
+  border-left-color: var(--green);
+}
+.score-card.is-retry {
+  border-left-color: var(--red);
+}
+.score-main {
+  display: flex;
+  align-items: baseline;
+  grid-row: span 2;
+}
+.score-number {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+.score-max {
+  color: var(--muted);
+  font-weight: 600;
+}
+.score-text p {
+  margin: 2px 0 0;
+}
+.score-actions {
+  gap: 8px;
+}
+.score-card .disclosure {
+  grid-column: 1 / -1;
+}
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.score-table th,
+.score-table td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.score-table tr:last-child th,
+.score-table tr:last-child td {
+  border-bottom: 0;
+}
+.score-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  background: transparent;
+  white-space: normal;
+}
+.score-table th span {
+  display: block;
+  font-weight: 400;
+}
+.score-table td {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .dict-row-main {
+    grid-template-columns: 1fr;
+    grid-template-areas: "word" "meaning" "tags";
+  }
+  .dict-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 12px;
+  }
+  .dict-row > .btn {
+    margin-left: 6px;
+  }
+  .practice-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .practice-actions {
+    justify-content: flex-end;
+  }
+  .tip-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .score-card {
+    grid-template-columns: 1fr;
+  }
+  .score-main {
+    grid-row: auto;
+  }
+}
