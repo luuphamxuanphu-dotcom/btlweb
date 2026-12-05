@@ -53,7 +53,7 @@ LF.views.onboarding = {
           <h2 class="display">Thiết kế cách học<br>dành riêng cho bạn.</h2>
           <div class="ob-mascot">
             <div class="ob-bubble">“${quotes[draft.step]}”</div>
-            <img src="assets/img/lumi.png" alt="Lumi">
+            <img src="assets/img/lumi.jpg" alt="Lumi">
           </div>
         </div>
         <ol class="ob-steps">

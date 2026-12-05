@@ -17,7 +17,28 @@
   border-right: var(--card-border);
   backdrop-filter: blur(22px) saturate(1.1);
   -webkit-backdrop-filter: blur(22px) saturate(1.1);
+  overflow: hidden;
+}
+/* nav scrolls on short screens; goal + profile stay pinned at the bottom */
+.sidebar .side-nav {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-right: -8px;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  padding-bottom: 14px;
+}
+.sidebar .side-foot { flex: none; padding-top: 12px; }
+@media (max-height: 820px) {
+  .sidebar { padding-top: 16px; }
+  .sidebar .nav-item { height: 38px; }
+  .sidebar .nav-group-label { margin: 13px 0 5px; }
+  .sidebar .side-goal { padding: 11px 12px; }
 }
 
 .brand {
@@ -169,6 +190,8 @@
   padding: 30px 32px 64px;
   flex: 1;
 }
+/* leave room so the floating Lumi dock never covers the last card */
+body:not(.focus-mode) .view { padding-bottom: 104px; }
 .view-enter { animation: viewIn 0.45s var(--ease-out) both; }
 
 .bottom-nav { display: none; }
@@ -693,6 +716,7 @@ html[data-theme="teens"]:not([data-surface="light"]) .segmented { background: rg
   .stat-pill { height: 33px; padding: 0 10px; font-size: 12px; }
   .stat-pill small { display: none; }
   .view { padding: 20px 16px 104px; }
+  body:not(.focus-mode) .view { padding-bottom: 150px; }
   .bottom-nav {
     display: flex;
     position: fixed;

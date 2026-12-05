@@ -14,7 +14,7 @@
 }
 .ring-label b { font-size: calc(var(--ring-size, 96px) / 4.6); font-weight: 800; letter-spacing: -0.04em; }
 .ring-label span { font-size: calc(var(--ring-size, 96px) / 11); color: var(--muted); margin-top: 3px; font-weight: 600; }
-.radar { width: 100%; height: auto; max-width: 310px; display: block; }
+.radar { width: 100%; height: auto; max-width: 340px; display: block; overflow: visible; }
 
 /* ----------------------------- Floating cards ---------------------------- */
 .float-card {
@@ -257,20 +257,98 @@ html[data-theme="teens"] .hero-glow { opacity: 0.55; }
   background: radial-gradient(500px 300px at 85% 0%, rgba(255, 122, 89, 0.35), transparent 65%),
               radial-gradient(400px 260px at 15% 110%, rgba(63, 190, 156, 0.35), transparent 65%);
 }
-.cta-band > div { position: relative; z-index: 2; max-width: 620px; }
+.cta-band-copy { position: relative; z-index: 2; max-width: 640px; }
 .cta-band h2 { color: #fff; font-size: clamp(27px, 3vw, 38px); margin: 10px 0 10px; }
 .cta-band p { color: rgba(255, 255, 255, 0.72); font-size: 14px; max-width: 480px; }
 .eyebrow.light { color: #9ff0d6; }
 .eyebrow.light .dot { background: #9ff0d6; box-shadow: 0 0 0 4px rgba(159, 240, 214, 0.15); }
-.cta-band-actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 2; }
+.cta-band-actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 2; margin-top: 24px; }
 .btn-on-dark { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); color: #fff; }
 .btn-on-dark:hover { background: rgba(255, 255, 255, 0.18); }
-.cta-mascot {
-  position: absolute; right: 22px; bottom: -26px;
-  width: 250px; height: 250px; object-fit: cover;
-  border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.14);
-  z-index: 1; opacity: 0.96; transform: rotate(4deg);
+.cta-mascot-wrap {
+  position: relative; z-index: 1; flex: none;
+  width: 230px; height: 230px; margin: -12px 8px -12px 0;
 }
+.cta-mascot-wrap::before {
+  content: ""; position: absolute; inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(159, 240, 214, 0.28), transparent 68%);
+}
+.cta-mascot {
+  position: relative;
+  width: 100%; height: 100%; object-fit: cover;
+  border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
+  transform: rotate(4deg);
+}
+
+/* ------------------------------ Stat strip ------------------------------- */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: var(--card-border);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  margin-top: -18px;
+}
+.stat-strip-item { padding: 20px 24px; display: flex; flex-direction: column; gap: 3px; }
+.stat-strip-item + .stat-strip-item { border-left: 1px solid var(--line); }
+.stat-strip-item b {
+  font-family: var(--font-display);
+  font-size: 28px; line-height: 1.1; letter-spacing: -0.02em;
+  background: var(--grad-primary); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat-strip-item span { font-size: 12.8px; color: var(--muted); }
+
+/* ------------------------------ Scene cards ------------------------------ */
+.scene-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.scene-card {
+  background: var(--card);
+  border: var(--card-border);
+  border-radius: 27px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s;
+}
+.scene-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.scene-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-soft); }
+.scene-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.scene-card:hover .scene-media img { transform: scale(1.04); }
+.scene-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(10, 20, 16, 0.35));
+}
+.scene-tag {
+  position: absolute; top: 14px; left: 14px; z-index: 1;
+  background: rgba(255, 255, 255, 0.9); color: #17251f; border: 0;
+  backdrop-filter: blur(6px);
+}
+.scene-body { display: flex; gap: 14px; padding: 18px 22px 22px; }
+.scene-ico {
+  flex: none; width: 40px; height: 40px; border-radius: 13px;
+  display: grid; place-items: center;
+  background: var(--primary-soft); color: var(--primary-ink);
+}
+.scene-ico svg { width: 19px; height: 19px; }
+.scene-body h3 { font-size: 17px; }
+.scene-body p { font-size: 12.8px; color: var(--muted); line-height: 1.6; }
+.scene-body .scene-line {
+  font-family: var(--font-display); font-style: italic;
+  font-size: 15px; color: var(--primary-ink); margin: 4px 0 6px;
+}
+
+/* ------------------------------ Scroll reveal ----------------------------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+.reveal.in { opacity: 1; transform: none; }
+html[data-motion="off"] .reveal { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* hero chat bubble avatar should never squash */
+.float-card .chat-line .avatar { display: grid; place-items: center; line-height: 1; flex: none; width: 26px; height: 26px; border-radius: 9px; font-size: 10.5px; }
+.proof-avatars .avatar { margin-left: -7px; }
+.proof-avatars .avatar:first-child { margin-left: 0; }
 
 .landing-foot {
   display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
@@ -718,8 +796,12 @@ html[data-theme="teens"] .pl-note svg { color: var(--sun-ink); }
   .feature-grid { grid-template-columns: 1fr 1fr; }
   .steps-grid { grid-template-columns: 1fr; gap: 18px; }
   .step-card { padding-top: 12px; }
-  .cta-band { padding: 34px; flex-direction: column; align-items: flex-start; }
-  .cta-mascot { opacity: 0.3; }
+  .cta-band { padding: 34px; }
+  .cta-mascot-wrap { width: 150px; height: 150px; }
+  .stat-strip { grid-template-columns: 1fr 1fr; margin-top: 0; }
+  .stat-strip-item:nth-child(3) { border-left: 0; }
+  .stat-strip-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .scene-grid { grid-template-columns: 1fr; }
   .onboard { padding: 0 16px 22px; }
   .placement { padding: 0 16px 28px; }
   .pl-top { height: 72px; }
@@ -745,8 +827,13 @@ html[data-theme="teens"] .pl-note svg { color: var(--sun-ink); }
   .age-mock { height: 190px; }
   .feature-grid { grid-template-columns: 1fr; }
   .cta-band { border-radius: 24px; padding: 26px 22px; }
+  .cta-mascot-wrap { display: none; }
   .cta-band-actions { width: 100%; }
   .cta-band-actions .btn { flex: 1; }
+  .stat-strip-item { padding: 16px 16px; }
+  .stat-strip-item b { font-size: 23px; }
+  .stat-strip-item span { font-size: 12px; }
+  .scene-body { padding: 16px 16px 18px; }
   .landing-foot { flex-direction: column; align-items: flex-start; gap: 12px; }
   .landing-foot p { margin-left: 0; }
 

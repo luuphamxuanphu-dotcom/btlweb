@@ -181,7 +181,7 @@ LF.views.dashboard = (function () {
     const listenScore = clamp(42 + s.listen * 13, 20, 95);
     const speakScore = clamp(30 + s.speak * 18, 12, 96);
     const writeScore = clamp(30 + s.write * 16, 12, 94);
-    const vocabScore = clamp(45 + s.words / 4, 25, 95);
+    const vocabScore = Math.round(clamp(45 + s.words / 4, 25, 95));
     const labels = ["Nghe", "Nói", "Đọc", "Viết", "Từ vựng"];
     const values = [listenScore, speakScore, readScore, writeScore, vocabScore];
     return `

@@ -46,7 +46,7 @@ Kịch bản demo chi tiết: [docs/04 · mục 6](docs/04-chuc-nang-tuong-tac.m
 
 ## Tính năng
 
-- **Landing** giới thiệu 4 phong cách học theo độ tuổi, proof, cách học, CTA.
+- **Landing** giới thiệu dải số liệu, tình huống thật (quán cà phê, du lịch), 4 phong cách học theo độ tuổi, cách học, CTA; hiệu ứng hiện dần khi cuộn (tôn trọng giảm chuyển động).
 - **Onboarding 5 bước**: độ tuổi, mục tiêu, trình độ, sở thích, nhịp học — validate từng bước, xem trước theme.
 - **Placement**: 10 câu / 12 phút, timer, câu nghe có audio, kết quả theo 4 kỹ năng, xếp trình độ A1–C2.
 - **Dashboard**: mục tiêu ngày, XP/cấp, chuỗi, từ vựng, độ chính xác, biểu đồ tuần, radar kỹ năng, nhiệm vụ, bảng xếp hạng, sổ tay từ.
@@ -178,7 +178,7 @@ Danh sách đầy đủ: [docs/04 · mục 9](docs/04-chuc-nang-tuong-tac.md#9-�
 
 - Font: Be Vietnam Pro, Lora, Baloo 2 (Google Fonts, SIL Open Font License).
 - Icon: bộ SVG tự vẽ theo phong cách stroke 24px.
-- Ảnh tham chiếu trong `vibe_images/` (linh vật Lumi, quán cà phê, thành phố du lịch) dùng cho nghiên cứu/handoff, chưa gắn trực tiếp vào giao diện.
+- Ảnh gốc trong `vibe_images/` (linh vật Lumi, quán cà phê, thành phố du lịch); bản đã nén dùng trên giao diện nằm ở `assets/img/` (JPEG, tổng ~410 KB).
 - Nội dung tiếng Anh và tiếng Việt biên soạn cho bản demo, không trích từ giáo trình có bản quyền.
 
 ---

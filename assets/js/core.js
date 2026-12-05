@@ -512,7 +512,7 @@ LF.ui = (function () {
       const anchor = Math.abs(Math.cos(a)) < 0.25 ? "middle" : Math.cos(a) > 0 ? "start" : "end";
       return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="var(--muted)">${l}</text>`;
     }).join("");
-    return `<svg class="radar" viewBox="0 0 260 252" role="img" aria-label="Biểu đồ kỹ năng">
+    return `<svg class="radar" viewBox="-34 0 328 252" role="img" aria-label="Biểu đồ kỹ năng">
       ${rings}${axes}
       <polygon points="${shape}" fill="var(--primary)" fill-opacity=".18" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"/>
       ${dots}${texts}</svg>`;

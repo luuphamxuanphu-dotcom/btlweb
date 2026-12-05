@@ -105,7 +105,7 @@ LF.views.placement = (function () {
           </div>
           <div class="pl-intro-art">
             <div class="pl-ring-bg"></div>
-            <img src="assets/img/lumi.png" alt="Lumi">
+            <img src="assets/img/lumi.jpg" alt="Lumi">
             <div class="float-card pl-chip-a"><span class="float-ico peach">${LF.icon("headphones")}</span><div><b>Listening</b><span>Theo ngữ cảnh</span></div></div>
             <div class="float-card pl-chip-b"><span class="float-ico violet">${LF.icon("book")}</span><div><b>Reading</b><span>Hiểu ý chính</span></div></div>
             <div class="float-card pl-chip-c"><span class="float-ico warm">${LF.icon("target")}</span><div><b>CEFR</b><span>A1 → C2</span></div></div>

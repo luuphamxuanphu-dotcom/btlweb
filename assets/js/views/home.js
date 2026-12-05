@@ -72,6 +72,42 @@ LF.views.home = {
         <p>${s.desc}</p>
       </div>`).join("");
 
+    const statStrip = [
+      { n: "A1–C2", l: "Lộ trình theo khung CEFR" },
+      { n: "4 + AI", l: "Kỹ năng và hội thoại nhập vai" },
+      { n: "15'", l: "Mỗi ngày là đủ để tiến bộ" },
+      { n: "100%", l: "Dữ liệu lưu trên máy bạn" }
+    ].map(s => `<div class="stat-strip-item"><b>${s.n}</b><span>${s.l}</span></div>`).join("");
+
+    const scenes = [
+      {
+        img: "assets/img/scene-cafe.jpg", tag: "A2 · Đời sống", icon: "message",
+        title: "Gọi đồ ở quán cà phê",
+        line: "“Could I get a flat white to go, please?”",
+        desc: "Gọi món, hỏi giá, đổi yêu cầu lịch sự — 6 lượt thoại, có gợi ý câu trả lời."
+      },
+      {
+        img: "assets/img/scene-travel.jpg", tag: "B1 · Du lịch", icon: "plane",
+        title: "Hỏi đường ở thành phố lạ",
+        line: "“Excuse me, how do I get to the old town?”",
+        desc: "Hỏi đường, đi tàu, mua vé — luyện phản xạ khi không có thời gian suy nghĩ."
+      }
+    ].map(s => `
+      <article class="scene-card" data-scene-start>
+        <div class="scene-media">
+          <img src="${s.img}" alt="" width="1200" height="800" loading="lazy" decoding="async">
+          <span class="pill pill-sm scene-tag">${s.tag}</span>
+        </div>
+        <div class="scene-body">
+          <span class="scene-ico">${LF.icon(s.icon)}</span>
+          <div>
+            <h3>${s.title}</h3>
+            <p class="scene-line">${s.line}</p>
+            <p>${s.desc}</p>
+          </div>
+        </div>
+      </article>`).join("");
+
     return `
       <div class="landing">
         <header class="landing-nav">
@@ -80,8 +116,9 @@ LF.views.home = {
             <span>LinguaFlow<small>LEARN AT YOUR FLOW</small></span>
           </a>
           <nav class="landing-links" aria-label="Giới thiệu">
-            <a href="#cach-hoc">Cách học</a>
+            <a href="#tinh-huong">Tình huống</a>
             <a href="#phong-cach">Phong cách</a>
+            <a href="#cach-hoc">Cách học</a>
             <a href="#ky-nang">Kỹ năng</a>
           </nav>
           <div class="flex items-center gap-8">
@@ -116,7 +153,7 @@ LF.views.home = {
           <div class="hero-visual" aria-hidden="true">
             <div class="hero-glow"></div>
             <div class="hero-img-wrap">
-              <img src="assets/img/lumi.png" alt="Lumi — bạn đồng hành học tiếng Anh" class="hero-mascot">
+              <img src="assets/img/lumi.jpg" alt="Lumi — bạn đồng hành học tiếng Anh" class="hero-mascot" width="800" height="800" fetchpriority="high" decoding="async">
             </div>
             <div class="float-card float-streak">
               <span class="float-ico warm">${LF.icon("flame")}</span>
@@ -137,7 +174,22 @@ LF.views.home = {
           </div>
         </section>
 
-        <section class="landing-section" id="phong-cach">
+        <section class="stat-strip reveal" aria-label="LinguaFlow trong vài con số">
+          ${statStrip}
+        </section>
+
+        <section class="landing-section reveal" id="tinh-huong">
+          <div class="landing-head">
+            <div>
+              <span class="eyebrow"><span class="dot"></span>Học qua tình huống thật</span>
+              <h2 class="display">Nói được ngay ở nơi bạn cần.</h2>
+            </div>
+            <p class="landing-head-note">Mỗi kịch bản là một cảnh đời thường: gọi đồ uống, hỏi đường, làm thủ tục. Gia sư AI đóng vai, bạn trả lời và nhận góp ý ngay.</p>
+          </div>
+          <div class="scene-grid">${scenes}</div>
+        </section>
+
+        <section class="landing-section reveal" id="phong-cach">
           <div class="landing-head">
             <div>
               <span class="eyebrow"><span class="dot"></span>Cá nhân hóa thực sự</span>
@@ -148,7 +200,7 @@ LF.views.home = {
           <div class="age-grid">${ageCards}</div>
         </section>
 
-        <section class="landing-section" id="cach-hoc">
+        <section class="landing-section reveal" id="cach-hoc">
           <div class="steps-wrap">
             <div class="landing-head">
               <div>
@@ -161,7 +213,7 @@ LF.views.home = {
           </div>
         </section>
 
-        <section class="landing-section" id="ky-nang">
+        <section class="landing-section reveal" id="ky-nang">
           <div class="landing-head">
             <div>
               <span class="eyebrow"><span class="dot"></span>Trọn vẹn kỹ năng</span>
@@ -172,17 +224,19 @@ LF.views.home = {
           <div class="feature-grid">${features}</div>
         </section>
 
-        <section class="cta-band">
-          <div>
+        <section class="cta-band reveal">
+          <div class="cta-band-copy">
             <span class="eyebrow light"><span class="dot"></span>Sẵn sàng?</span>
             <h2 class="display">Tìm nhịp học của bạn ngay hôm nay.</h2>
             <p>Ba phút kiểm tra đầu vào. Một lộ trình được thiết kế riêng. Mỗi ngày chỉ cần 15 phút.</p>
+            <div class="cta-band-actions">
+              <button class="btn btn-white btn-lg" id="bandStart">Tạo lộ trình của tôi ${LF.icon("arrow-right")}</button>
+              <button class="btn btn-on-dark btn-lg" id="bandDemo">${LF.icon("play")} Chạy demo</button>
+            </div>
           </div>
-          <div class="cta-band-actions">
-            <button class="btn btn-white btn-lg" id="bandStart">Tạo lộ trình của tôi ${LF.icon("arrow-right")}</button>
-            <button class="btn btn-on-dark btn-lg" id="bandDemo">${LF.icon("play")} Chạy demo</button>
+          <div class="cta-mascot-wrap" aria-hidden="true">
+            <img src="assets/img/lumi.jpg" alt="" class="cta-mascot" width="800" height="800" loading="lazy" decoding="async">
           </div>
-          <img src="assets/img/lumi.png" alt="" class="cta-mascot">
         </section>
 
         <footer class="landing-foot">
@@ -198,6 +252,10 @@ LF.views.home = {
           </div>
         </footer>
       </div>`;
+  },
+
+  unmount() {
+    if (this._io) { this._io.disconnect(); this._io = null; }
   },
 
   mount(root) {
@@ -233,6 +291,33 @@ LF.views.home = {
     if (bandStart) bandStart.addEventListener("click", () => goStart());
     const bandDemo = root.querySelector("#bandDemo");
     if (bandDemo) bandDemo.addEventListener("click", goDemo);
+
+    root.querySelectorAll("[data-scene-start]").forEach(card => {
+      card.addEventListener("click", () => hasProfile ? LF.router.nav("chat") : goDemo());
+    });
+
+    // in-page anchors: the router owns location.hash, so scroll instead of navigating
+    root.querySelectorAll('.landing-links a[href^="#"]:not([href^="#/"])').forEach(a => {
+      a.addEventListener("click", (e) => {
+        const target = root.querySelector(a.getAttribute("href"));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: document.documentElement.dataset.motion === "off" ? "auto" : "smooth", block: "start" });
+      });
+    });
+
+    // reveal sections as they enter the viewport
+    const reveals = root.querySelectorAll(".reveal");
+    const reduce = document.documentElement.dataset.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      reveals.forEach(el => el.classList.add("in"));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      reveals.forEach(el => io.observe(el));
+      this._io = io;
+    }
 
     root.querySelectorAll("[data-age-try]").forEach(btn => {
       btn.addEventListener("click", (e) => {
